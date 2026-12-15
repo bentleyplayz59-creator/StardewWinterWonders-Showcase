@@ -6,7 +6,7 @@ using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.GameData.Locations;
 using StardewValley.GameData.LocationContexts;
-using StardewValley.GameData.Mannequins;
+using StardewValley.GameData;
 using StardewValley.Objects;
 using xTile;
 using SObject = StardewValley.Object;
