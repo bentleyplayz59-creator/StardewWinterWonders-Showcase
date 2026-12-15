@@ -97,14 +97,14 @@ namespace StardewWinterWondersShowcase
     if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;
     Vector2 origin=furniture.TileLocation;
     if(target.X<origin.X||target.X>=origin.X+2||target.Y<origin.Y||target.Y>=origin.Y+2)continue;
-    e.SuppressButton();
+    Helper.Input.Suppress(e.Button);
     if(id==EntranceDoorId)
     {
      if(location.Name!=LocationId)
      {
       Game1.player.modData[OriginLocationKey]=location.Name;
-      Game1.player.modData[OriginXKey]=Game1.player.getTileX().ToString();
-      Game1.player.modData[OriginYKey]=Game1.player.getTileY().ToString();
+      Game1.player.modData[OriginXKey]=((int)Game1.player.Tile.X).ToString();
+      Game1.player.modData[OriginYKey]=((int)Game1.player.Tile.Y).ToString();
      }
      Game1.warpFarmer(LocationId,64,15,false);
     }
