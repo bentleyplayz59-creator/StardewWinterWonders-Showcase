@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
@@ -21,11 +22,29 @@ namespace StardewWinterWondersShowcase
   private const string MaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin";
   private const string FemaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin";
   private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v8";
+  private const string EntranceDoorId="BentleyPlayz.StardewWinterWondersShowcase_EntranceDoor";
+  private const string ReturnDoorId="BentleyPlayz.StardewWinterWondersShowcase_ReturnDoor";
+  private const string DoorTextureAsset="Mods/BentleyPlayz.StardewWinterWondersShowcase/ShowcaseDoors";
+  private const string DoorGrantFlag="BentleyPlayz.StardewWinterWondersShowcase.DoorsGranted";
+  private const string OriginLocationKey="BentleyPlayz.StardewWinterWondersShowcase.OriginLocation";
+  private const string OriginXKey="BentleyPlayz.StardewWinterWondersShowcase.OriginX";
+  private const string OriginYKey="BentleyPlayz.StardewWinterWondersShowcase.OriginY";
   private static readonly string[] Decorations={"ChristmasTree","PresentRed","PresentGreen","PresentBlue","PartyCrackers","GoldStar","TallCandyCane","ShortCandyCane","GarlandFence","GarlandFenceSide","FeastTableLong","FestiveRug","ChairLeft","StumpTable","ChairRight","Igloo","IceSerpent","IceSlime","IceCastle","SnowmanTopHat","SnowmanThin","SnowMound","SnowmanGreenHat","FrostedTree","FrostedBush","FrostedBushSmall","SnowySpringRider","SnowSandbox"};
-  public override void Entry(IModHelper helper){helper.Events.Content.AssetRequested+=OnAssetRequested;helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;}
+  public override void Entry(IModHelper helper)
+  {
+   helper.Events.Content.AssetRequested+=OnAssetRequested;
+   helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;
+   helper.Events.Input.ButtonPressed+=OnButtonPressed;
+  }
   private void OnAssetRequested(object? sender,AssetRequestedEventArgs e)
   {
    if(e.NameWithoutLocale.IsEquivalentTo(MapAssetName)){e.LoadFromModFile<Map>("assets/ShowcaseMap.tmx",AssetLoadPriority.Exclusive);return;}
+   if(e.NameWithoutLocale.IsEquivalentTo(DoorTextureAsset)){e.LoadFromModFile<Texture2D>("assets/ShowcaseDoors.png",AssetLoadPriority.Exclusive);return;}
+   if(e.NameWithoutLocale.IsEquivalentTo("Data/Furniture")) e.Edit(asset=>{
+    var furniture=asset.AsDictionary<string,string>().Data;
+    furniture[EntranceDoorId]=EntranceDoorId+"/decor/2 2/2 2/1/0/2/Showcase Entrance Door/0/"+DoorTextureAsset+"/true";
+    furniture[ReturnDoorId]=ReturnDoorId+"/decor/2 2/2 2/1/0/2/Showcase Return Door/2/"+DoorTextureAsset+"/true";
+   });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/LocationContexts")) e.Edit(asset=>{
     var contexts=asset.AsDictionary<string,LocationContextData>().Data;
     contexts[LocationContextId]=new LocationContextData{SeasonOverride=Season.Spring};
@@ -43,6 +62,7 @@ namespace StardewWinterWondersShowcase
   private void OnSaveLoaded(object? sender,SaveLoadedEventArgs e)
   {
    if(!Context.IsMainPlayer)return;
+   GrantDoorItems();
    GameLocation? loc=Game1.getLocationFromName(LocationId);
    if(loc==null){Monitor.Log("Showcase location was not created; check Data/Locations registration.",LogLevel.Error);return;}
    if(loc.modData.ContainsKey(InitFlag))return;
@@ -52,6 +72,52 @@ namespace StardewWinterWondersShowcase
    AddFenceCircles(loc);AddDecorations(loc);AddCraftables(loc);
    loc.modData[InitFlag]="true";
    Monitor.Log("Showcase initialized. Warp with: debug warp "+LocationId+" 64 15",LogLevel.Info);
+  }
+
+  private void GrantDoorItems()
+  {
+   if(Game1.player.modData.ContainsKey(DoorGrantFlag))return;
+   try
+   {
+    Game1.player.addItemByMenuIfNecessary(ItemRegistry.Create<Furniture>("(F)"+EntranceDoorId));
+    Game1.player.addItemByMenuIfNecessary(ItemRegistry.Create<Furniture>("(F)"+ReturnDoorId));
+    Game1.player.modData[DoorGrantFlag]="true";
+    Monitor.Log("Granted the Showcase Entrance Door and Showcase Return Door.",LogLevel.Info);
+   }
+   catch(Exception ex){Monitor.Log("Couldn't grant Showcase doors: "+ex,LogLevel.Error);}
+  }
+  private void OnButtonPressed(object? sender,ButtonPressedEventArgs e)
+  {
+   if(!Context.IsWorldReady||!e.Button.IsActionButton()||Game1.eventUp||Game1.activeClickableMenu!=null)return;
+   GameLocation location=Game1.currentLocation;
+   Vector2 target=Game1.player.GetGrabTile();
+   foreach(Furniture furniture in location.furniture)
+   {
+    string id=furniture.ItemId;
+    if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;
+    Vector2 origin=furniture.TileLocation;
+    if(target.X<origin.X||target.X>=origin.X+2||target.Y<origin.Y||target.Y>=origin.Y+2)continue;
+    e.SuppressButton();
+    if(id==EntranceDoorId)
+    {
+     if(location.Name!=LocationId)
+     {
+      Game1.player.modData[OriginLocationKey]=location.Name;
+      Game1.player.modData[OriginXKey]=Game1.player.getTileX().ToString();
+      Game1.player.modData[OriginYKey]=Game1.player.getTileY().ToString();
+     }
+     Game1.warpFarmer(LocationId,64,15,false);
+    }
+    else
+    {
+     string destination="Farm";int x=64,y=15;
+     if(Game1.player.modData.TryGetValue(OriginLocationKey,out string savedLocation)&&!string.IsNullOrWhiteSpace(savedLocation))destination=savedLocation;
+     if(Game1.player.modData.TryGetValue(OriginXKey,out string savedX))int.TryParse(savedX,out x);
+     if(Game1.player.modData.TryGetValue(OriginYKey,out string savedY))int.TryParse(savedY,out y);
+     Game1.warpFarmer(destination,x,y,false);
+    }
+    return;
+   }
   }
   private void SpawnEquippedMannequin(GameLocation location,Vector2 tile,string hatId,string shirtId,string pantsId,string bootsId,bool maleVariant)
   {

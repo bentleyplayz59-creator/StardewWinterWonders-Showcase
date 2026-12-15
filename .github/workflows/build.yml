@@ -27,6 +27,30 @@ jobs:
         run: |
           mkdir -p "$HOME/.steam/steam/steamapps/common"
           mv __mod_ref_assemblies "$HOME/.steam/steam/steamapps/common/Stardew Valley"
+      - name: Crop two Showcase door sprites from the uploaded furniture sheet
+        run: |
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          source = Path("assets/TileSheets_furniture_3_.png/TileSheets_furniture_3_.png")
+          if not source.is_file():
+              raise SystemExit(f"Missing uploaded furniture sheet: {source}")
+          image = Image.open(source).convert("RGBA")
+          if image.width < 128 or image.height < 32:
+              raise SystemExit(f"Furniture sheet is unexpectedly small: {image.size}")
+          # The first and fourth door designs are the two distinct choices reviewed from the sheet.
+          entrance = image.crop((0, 0, 32, 32))
+          return_door = image.crop((96, 0, 128, 32))
+          combined = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+          combined.alpha_composite(entrance, (0, 0))
+          combined.alpha_composite(return_door, (32, 0))
+          output = Path("assets/ShowcaseDoors.png")
+          combined.save(output)
+          check = Image.open(output)
+          assert check.size == (64, 32), check.size
+          print(f"Created {output} with two 32x32 door sprites.")
+          PY
       - name: Compile
         run: |
           dotnet restore StardewWinterWondersShowcase.csproj
@@ -39,6 +63,8 @@ jobs:
           cp bin/Release/net6.0/StardewWinterWondersShowcase.dll "$MOD/"
           cp assets/ShowcaseMap.tmx "$MOD/assets/"
           cp -R assets/Maps "$MOD/assets/Maps"
+          cp assets/ShowcaseDoors.png "$MOD/assets/"
+          test -s "$MOD/assets/ShowcaseDoors.png"
           test -s "$MOD/manifest.json"
           test -s "$MOD/StardewWinterWondersShowcase.dll"
           test -s "$MOD/assets/ShowcaseMap.tmx"
