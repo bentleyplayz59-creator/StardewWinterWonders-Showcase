@@ -1,361 +1,280 @@
-[00:08:55 INFO  SMAPI] SMAPI v4.3.2.5 - 1775226918 with Stardew Valley 1.6.15.3 build 26177 on Android Unix 37.0.0.0
-[00:08:55 INFO  SMAPI] Launcher v42.1.0 - 1791588623
-[00:08:55 INFO  SMAPI] Mods go here: /storage/emulated/0/Android/data/abc.smapi.gameloader/files/Mods
-[00:08:55 TRACE SMAPI] Log started at 2026-12-15T05:08:55 UTC
-[00:08:55 TRACE SMAPI] Starting saves backup...
-[00:08:55 TRACE SMAPI] Already backed up today.
-[00:08:55 TRACE SMAPI] On ApplyHarmonyPatchAll()..
-[00:08:55 TRACE SMAPI] Done harmony.PatchAll()
-[00:08:55 TRACE SMAPI] MobileFarmChooserPatcher patched
-[00:08:55 INFO  SMAPI] You enabled developer mode, so the console will be much more verbose. You can disable it by installing the non-developer version of SMAPI.
-[00:08:55 DEBUG SMAPI] Waiting for game to launch...
-[00:08:56 TRACE game] Instance_Initialize() finished, elapsed = '00:00:00.4980922'
-[00:08:57 TRACE game] Instance_LoadContent() finished, elapsed = '00:00:00.7492617'
-[00:08:57 DEBUG SMAPI] Loading mod metadata...
-[00:08:58 DEBUG SMAPI] Loading mods...
-[00:08:58 TRACE SMAPI]    Debug Mode (from Mods/Mods/DebugMode/DebugMode.dll, ID: Pathoschild.DebugMode, assembly version: 1.17.4)...
-[00:09:00 TRACE SMAPI]       Rewrote DebugMode.dll to fix Game1.get_locations method...
-[00:09:00 TRACE SMAPI]       Rewrote DebugMode.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
-[00:09:00 TRACE SMAPI]    Tractor Mod (from Mods/Mods/TractorMod/TractorMod.dll, ID: Pathoschild.TractorMod, assembly version: 4.24.3)...
-[00:09:02 TRACE SMAPI]       Rewrote TractorMod.dll to fix Game1.get_locations method...
-[00:09:02 TRACE SMAPI]       Rewrote TractorMod.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
-[00:09:02 TRACE SMAPI]       Rewrote TractorMod.dll to fix Replace Method: System.Void StardewValley.ICue::set_Volume(System.Single)...
-[00:09:02 TRACE SMAPI]    Tractor Smash (from Mods/Mods/TractorSmash/TractorSmash.dll, ID: BentleyPlayz.TractorSmash, assembly version: 1.0.0)...
-[00:09:02 TRACE SMAPI]    Noclip Mode (from Mods/Mods/NoclipMode/NoclipMode.dll, ID: Pathoschild.NoclipMode, assembly version: 1.3.20)...
-[00:09:02 TRACE SMAPI]       Rewrote NoclipMode.dll to fix Game1.get_locations method...
-[00:09:02 TRACE SMAPI]       Rewrote NoclipMode.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
-[00:09:02 TRACE SMAPI]    CJB Item Spawner (from Mods/Mods/CJBItemSpawner/CJBItemSpawner.dll, ID: CJBok.ItemSpawner, assembly version: 2.5.1)...
-[00:09:02 TRACE SMAPI]       Rewrote CJBItemSpawner.dll to fix Game1.get_locations method, ItemGrabMenu..ctor constructor, MenuWithInventory.get_heldItem method, MenuWithInventory.set_heldItem method...
-[00:09:02 TRACE SMAPI]       Rewrote CJBItemSpawner.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters), TextBox..ctor (added missing optional parameters), Utility.getTrashReclamationPrice (added missing optional parameters)...
-[00:09:03 TRACE SMAPI]    Content Patcher (from Mods/Mods/ContentPatcher/ContentPatcher.dll, ID: Pathoschild.ContentPatcher, assembly version: 2.9.1)...
-[00:09:04 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix Game1.get_locations method...
-[00:09:04 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
-[00:09:04 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix Replace Method: !!0 Force.DeepCloner.DeepClonerExtensions::DeepClone<T>(!!0), Replace Method: System.Void Microsoft.Xna.Framework.Graphics.Texture2D::GetData<Microsoft.Xna.Framework.Color>(!!0[])...
-[00:09:04 TRACE SMAPI]    Console Commands (from Mods/Mods/ConsoleCommands/ConsoleCommands.dll, ID: SMAPI.ConsoleCommands, assembly version: 4.2.1)...
-[00:09:05 TRACE SMAPI]       Rewrote ConsoleCommands.dll to fix Game1.get_locations method, StardewValley.Game1/BundleType type...
-[00:09:05 TRACE SMAPI]    CJB Cheats Menu (from Mods/Mods/CJBCheatsMenu/CJBCheatsMenu.dll, ID: CJBok.CheatsMenu, assembly version: 1.42.0)...
-[00:09:05 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix Game1.get_locations method...
-[00:09:05 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix IClickableMenu.drawHoverText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters)...
-[00:09:05 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix Replace Method: System.Void StardewValley.Menus.OptionsElement::draw(Microsoft.Xna.Framework.Graphics.SpriteBatch,System.Int32,System.Int32,StardewValley.Menus.IClickableMenu)...
-[00:09:05 TRACE SMAPI]    TwitchChatMod (from Mods/TwitchChatMod/TwitchChatMod.dll, ID: Miihau.TwitchChatMod, assembly version: 1.0.0)...
-[00:09:05 TRACE SMAPI]    Bentley's Fast Food (code part) (from Mods/BentleysFastFood/Code/BentleyPlayz.FastFoodUsefulStuff.Smapi.dll, ID: BentleyPlayz.FastFoodUsefulStuff.Smapi, assembly version: 3.16.5)...
-[00:09:05 TRACE SMAPI]       Rewrote BentleyPlayz.FastFoodUsefulStuff.Smapi.dll to fix Game1.parseText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters)...
-[00:09:05 TRACE SMAPI]    Bentley's Fast Food (from Mods/BentleysFastFood/Content, ID: BentleyPlayz.FastFoodUsefulStuff) [content pack]...
-[00:09:05 TRACE SMAPI]    Virtual Keyboard (from Mods/VirtualKeyboard/VirtualKeyboard.dll, ID: NRTnarathip.VirtualKeyboard, assembly version: 2.1.2)...
-[00:09:05 TRACE SMAPI]       Rewrote VirtualKeyboard.dll for OS...
-[00:09:05 TRACE SMAPI]       Rewrote VirtualKeyboard.dll to fix Microsoft.Xna.Framework.Input.KeyboardInput type...
-[00:09:05 TRACE SMAPI]       Detected game patcher in assembly VirtualKeyboard.dll.
-[00:09:05 TRACE SMAPI]       Detected direct console access (System.Console type) in assembly VirtualKeyboard.dll.
-[00:09:05 TRACE SMAPI]    Shardbloom Crystals (from Mods/ShardbloomCrystals, ID: BentleyPlayz.ShardbloomCrystals) [content pack]...
-[00:09:05 TRACE SMAPI]    SMAPI Log Uploader (from Mods/SMAPI-Log-Uploader/SMAPI-Log-Uploader.dll, ID: BentleyPlayz.SMAPI-Log-Uploader, assembly version: 1.1.0)...
-[00:09:06 TRACE SMAPI]       Rewrote SMAPI-Log-Uploader.dll to fix OptionsPage.options field...
-[00:09:06 TRACE SMAPI]       Rewrote SMAPI-Log-Uploader.dll to fix OptionsButton..ctor (added missing optional parameters)...
-[00:09:06 TRACE SMAPI]    Arcade Anywhere (from Mods/ArcadeAnywhere/BentleyPlayz.ArcadeAnywhere.dll, ID: BentleyPlayz.ArcadeAnywhere, assembly version: 1.2.7)...
-[00:09:06 TRACE SMAPI]       Rewrote BentleyPlayz.ArcadeAnywhere.dll to fix GameMenu..ctor constructor...
-[00:09:06 TRACE SMAPI]       Rewrote BentleyPlayz.ArcadeAnywhere.dll to fix IClickableMenu.drawHoverText (added missing optional parameters)...
-[00:09:06 TRACE SMAPI]    Stardew Winter Wonders (from Mods/StardewWinterWonders/StardewWinterWonders.dll, ID: BentleyPlayz.StardewWinterWonders, assembly version: 1.1.0)...
-[00:09:06 TRACE SMAPI]       Rewrote StardewWinterWonders.dll to fix Game1.parseText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters)...
-[00:09:06 TRACE SMAPI]    Stardew Winter Wonders Showcase (from Mods/StardewWinterWondersShowcase/StardewWinterWondersShowcase.dll, ID: BentleyPlayz.StardewWinterWondersShowcase, assembly version: 1.0.0)...
-[00:09:06 INFO  SMAPI] Loaded 15 mods:
-[00:09:06 INFO  SMAPI]    Arcade Anywhere 1.2.7 by Bentley Playz | Adds a distinct Arcade button to the vanilla inventory page and a responsive launcher for both vanilla arcade games.
-[00:09:06 INFO  SMAPI]    Bentley's Fast Food (code part) 3.16.2 by Bentley Playz | Code part of Bentley Playz Fast Food & Useful Stuff: one DLL with the door locking, Windex damage, update announcement, ordering counter menu, Restaurant Kiosk and Bus Stop guard. Settings are in config.json next to the DLL. Ships inside the same mod folder as the Content part.
-[00:09:06 INFO  SMAPI]    CJB Cheats Menu 1.42.0 by CJBok and Pathoschild | Simple in-game cheats menu!
-[00:09:06 INFO  SMAPI]    CJB Item Spawner 2.5.1 by CJBok and Pathoschild | Simple in-game item spawner! & Support for android by NRTnarathip
-[00:09:06 INFO  SMAPI]    Console Commands 4.2.1 by SMAPI | Adds SMAPI console commands that let you manipulate the game.
-[00:09:06 INFO  SMAPI]    Content Patcher 2.9.1 by Pathoschild | Loads content packs which edit game data, images, and maps without changing the game files.
-[00:09:06 INFO  SMAPI]    Debug Mode 1.17.4 by Pathoschild | Enables an overlay which provides debug information and unlocks the game's debug hotkeys.
-[00:09:06 INFO  SMAPI]    Noclip Mode 1.3.20 by Pathoschild | Press a key to enable noclip mode (which lets you walk through anything).
-[00:09:06 INFO  SMAPI]    SMAPI Log Uploader 1.1.0 by Bentley Playz | Upload SMAPI logs to a configurable GitHub repository using the in-game Options button or SMAPI console commands.
-[00:09:06 INFO  SMAPI]    Stardew Winter Wonders 1.1.0 by BentleyPlayz | Festive seasonal decorations and winter-themed additions for Stardew Valley.
-[00:09:06 INFO  SMAPI]    Stardew Winter Wonders Showcase 1.0.0 by BentleyPlayz | A clean showcase location for Winter Wonders fences, outfits, decorations, and craftables.
-[00:09:06 INFO  SMAPI]    Tractor Mod 4.24.3 by Pathoschild | Lets you buy a tractor to more efficiently work with crops, clear twigs and rocks, etc.
-[00:09:06 INFO  SMAPI]    Tractor Smash 1.0.0 by BentleyPlayz | Companion for Tractor Mod: while riding the tractor, rocks, trees, stumps, twigs, weeds and bushes in range are smashed and crops are watered, with no tools in hand.
-[00:09:06 INFO  SMAPI]    TwitchChatMod 1.2.1 by Miihau | Adds Twitch Chat to the in game chat.
-[00:09:06 INFO  SMAPI]    Virtual Keyboard 2.1.2 by NRTnarathip | Virtual Keyboard for android
+[00:36:49 INFO  SMAPI] SMAPI v4.3.2.5 - 1775226918 with Stardew Valley 1.6.15.3 build 26177 on Android Unix 37.0.0.0
+[00:36:49 INFO  SMAPI] Launcher v42.1.0 - 1791588623
+[00:36:49 INFO  SMAPI] Mods go here: /storage/emulated/0/Android/data/abc.smapi.gameloader/files/Mods
+[00:36:49 TRACE SMAPI] Log started at 2026-12-15T05:36:49 UTC
+[00:36:49 TRACE SMAPI] Starting saves backup...
+[00:36:49 TRACE SMAPI] Already backed up today.
+[00:36:49 TRACE SMAPI] On ApplyHarmonyPatchAll()..
+[00:36:49 TRACE SMAPI] Done harmony.PatchAll()
+[00:36:49 TRACE SMAPI] MobileFarmChooserPatcher patched
+[00:36:50 INFO  SMAPI] You enabled developer mode, so the console will be much more verbose. You can disable it by installing the non-developer version of SMAPI.
+[00:36:50 DEBUG SMAPI] Waiting for game to launch...
+[00:36:51 TRACE game] Instance_Initialize() finished, elapsed = '00:00:00.5373257'
+[00:36:52 TRACE game] Instance_LoadContent() finished, elapsed = '00:00:01.1191415'
+[00:36:52 DEBUG SMAPI] Loading mod metadata...
+[00:36:53 DEBUG SMAPI] Loading mods...
+[00:36:54 TRACE SMAPI]    Debug Mode (from Mods/Mods/DebugMode/DebugMode.dll, ID: Pathoschild.DebugMode, assembly version: 1.17.4)...
+[00:36:55 TRACE SMAPI]       Rewrote DebugMode.dll to fix Game1.get_locations method...
+[00:36:55 TRACE SMAPI]       Rewrote DebugMode.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:36:56 TRACE SMAPI]    Tractor Mod (from Mods/Mods/TractorMod/TractorMod.dll, ID: Pathoschild.TractorMod, assembly version: 4.24.3)...
+[00:36:57 TRACE SMAPI]       Rewrote TractorMod.dll to fix Game1.get_locations method...
+[00:36:57 TRACE SMAPI]       Rewrote TractorMod.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:36:57 TRACE SMAPI]       Rewrote TractorMod.dll to fix Replace Method: System.Void StardewValley.ICue::set_Volume(System.Single)...
+[00:36:57 TRACE SMAPI]    Tractor Smash (from Mods/Mods/TractorSmash/TractorSmash.dll, ID: BentleyPlayz.TractorSmash, assembly version: 1.0.0)...
+[00:36:57 TRACE SMAPI]    Noclip Mode (from Mods/Mods/NoclipMode/NoclipMode.dll, ID: Pathoschild.NoclipMode, assembly version: 1.3.20)...
+[00:36:57 TRACE SMAPI]       Rewrote NoclipMode.dll to fix Game1.get_locations method...
+[00:36:57 TRACE SMAPI]       Rewrote NoclipMode.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:36:57 TRACE SMAPI]    CJB Item Spawner (from Mods/Mods/CJBItemSpawner/CJBItemSpawner.dll, ID: CJBok.ItemSpawner, assembly version: 2.5.1)...
+[00:36:57 TRACE SMAPI]       Rewrote CJBItemSpawner.dll to fix Game1.get_locations method, ItemGrabMenu..ctor constructor, MenuWithInventory.get_heldItem method, MenuWithInventory.set_heldItem method...
+[00:36:57 TRACE SMAPI]       Rewrote CJBItemSpawner.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters), TextBox..ctor (added missing optional parameters), Utility.getTrashReclamationPrice (added missing optional parameters)...
+[00:36:57 TRACE SMAPI]    Content Patcher (from Mods/Mods/ContentPatcher/ContentPatcher.dll, ID: Pathoschild.ContentPatcher, assembly version: 2.9.1)...
+[00:36:59 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix Game1.get_locations method...
+[00:36:59 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:36:59 TRACE SMAPI]       Rewrote ContentPatcher.dll to fix Replace Method: !!0 Force.DeepCloner.DeepClonerExtensions::DeepClone<T>(!!0), Replace Method: System.Void Microsoft.Xna.Framework.Graphics.Texture2D::GetData<Microsoft.Xna.Framework.Color>(!!0[])...
+[00:37:00 TRACE SMAPI]    Console Commands (from Mods/Mods/ConsoleCommands/ConsoleCommands.dll, ID: SMAPI.ConsoleCommands, assembly version: 4.2.1)...
+[00:37:00 TRACE SMAPI]       Rewrote ConsoleCommands.dll to fix Game1.get_locations method, StardewValley.Game1/BundleType type...
+[00:37:00 TRACE SMAPI]    CJB Cheats Menu (from Mods/Mods/CJBCheatsMenu/CJBCheatsMenu.dll, ID: CJBok.CheatsMenu, assembly version: 1.42.0)...
+[00:37:01 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix Game1.get_locations method...
+[00:37:01 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix IClickableMenu.drawHoverText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:37:01 TRACE SMAPI]       Rewrote CJBCheatsMenu.dll to fix Replace Method: System.Void StardewValley.Menus.OptionsElement::draw(Microsoft.Xna.Framework.Graphics.SpriteBatch,System.Int32,System.Int32,StardewValley.Menus.IClickableMenu)...
+[00:37:01 TRACE SMAPI]    TwitchChatMod (from Mods/TwitchChatMod/TwitchChatMod.dll, ID: Miihau.TwitchChatMod, assembly version: 1.0.0)...
+[00:37:01 TRACE SMAPI]    Bentley's Fast Food (code part) (from Mods/BentleysFastFood/Code/BentleyPlayz.FastFoodUsefulStuff.Smapi.dll, ID: BentleyPlayz.FastFoodUsefulStuff.Smapi, assembly version: 3.16.5)...
+[00:37:01 TRACE SMAPI]       Rewrote BentleyPlayz.FastFoodUsefulStuff.Smapi.dll to fix Game1.parseText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:37:01 TRACE SMAPI]    Bentley's Fast Food (from Mods/BentleysFastFood/Content, ID: BentleyPlayz.FastFoodUsefulStuff) [content pack]...
+[00:37:01 TRACE SMAPI]    Virtual Keyboard (from Mods/VirtualKeyboard/VirtualKeyboard.dll, ID: NRTnarathip.VirtualKeyboard, assembly version: 2.1.2)...
+[00:37:01 TRACE SMAPI]       Rewrote VirtualKeyboard.dll for OS...
+[00:37:02 TRACE SMAPI]       Rewrote VirtualKeyboard.dll to fix Microsoft.Xna.Framework.Input.KeyboardInput type...
+[00:37:02 TRACE SMAPI]       Detected game patcher in assembly VirtualKeyboard.dll.
+[00:37:02 TRACE SMAPI]       Detected direct console access (System.Console type) in assembly VirtualKeyboard.dll.
+[00:37:02 TRACE SMAPI]    Shardbloom Crystals (from Mods/ShardbloomCrystals, ID: BentleyPlayz.ShardbloomCrystals) [content pack]...
+[00:37:02 TRACE SMAPI]    SMAPI Log Uploader (from Mods/SMAPI-Log-Uploader/SMAPI-Log-Uploader.dll, ID: BentleyPlayz.SMAPI-Log-Uploader, assembly version: 1.1.0)...
+[00:37:02 TRACE SMAPI]       Rewrote SMAPI-Log-Uploader.dll to fix OptionsPage.options field...
+[00:37:02 TRACE SMAPI]       Rewrote SMAPI-Log-Uploader.dll to fix OptionsButton..ctor (added missing optional parameters)...
+[00:37:02 TRACE SMAPI]    Arcade Anywhere (from Mods/ArcadeAnywhere/BentleyPlayz.ArcadeAnywhere.dll, ID: BentleyPlayz.ArcadeAnywhere, assembly version: 1.2.7)...
+[00:37:02 TRACE SMAPI]       Rewrote BentleyPlayz.ArcadeAnywhere.dll to fix GameMenu..ctor constructor...
+[00:37:02 TRACE SMAPI]       Rewrote BentleyPlayz.ArcadeAnywhere.dll to fix IClickableMenu.drawHoverText (added missing optional parameters)...
+[00:37:02 TRACE SMAPI]    Stardew Winter Wonders (from Mods/StardewWinterWonders/StardewWinterWonders.dll, ID: BentleyPlayz.StardewWinterWonders, assembly version: 1.1.0)...
+[00:37:02 TRACE SMAPI]       Rewrote StardewWinterWonders.dll to fix Game1.parseText (added missing optional parameters), IClickableMenu.drawTextureBox (added missing optional parameters)...
+[00:37:02 TRACE SMAPI]    Stardew Winter Wonders Showcase (from Mods/StardewWinterWondersShowcase/StardewWinterWondersShowcase.dll, ID: BentleyPlayz.StardewWinterWondersShowcase, assembly version: 1.0.0)...
+[00:37:02 INFO  SMAPI] Loaded 15 mods:
+[00:37:02 INFO  SMAPI]    Arcade Anywhere 1.2.7 by Bentley Playz | Adds a distinct Arcade button to the vanilla inventory page and a responsive launcher for both vanilla arcade games.
+[00:37:02 INFO  SMAPI]    Bentley's Fast Food (code part) 3.16.2 by Bentley Playz | Code part of Bentley Playz Fast Food & Useful Stuff: one DLL with the door locking, Windex damage, update announcement, ordering counter menu, Restaurant Kiosk and Bus Stop guard. Settings are in config.json next to the DLL. Ships inside the same mod folder as the Content part.
+[00:37:02 INFO  SMAPI]    CJB Cheats Menu 1.42.0 by CJBok and Pathoschild | Simple in-game cheats menu!
+[00:37:02 INFO  SMAPI]    CJB Item Spawner 2.5.1 by CJBok and Pathoschild | Simple in-game item spawner! & Support for android by NRTnarathip
+[00:37:02 INFO  SMAPI]    Console Commands 4.2.1 by SMAPI | Adds SMAPI console commands that let you manipulate the game.
+[00:37:02 INFO  SMAPI]    Content Patcher 2.9.1 by Pathoschild | Loads content packs which edit game data, images, and maps without changing the game files.
+[00:37:02 INFO  SMAPI]    Debug Mode 1.17.4 by Pathoschild | Enables an overlay which provides debug information and unlocks the game's debug hotkeys.
+[00:37:02 INFO  SMAPI]    Noclip Mode 1.3.20 by Pathoschild | Press a key to enable noclip mode (which lets you walk through anything).
+[00:37:02 INFO  SMAPI]    SMAPI Log Uploader 1.1.0 by Bentley Playz | Upload SMAPI logs to a configurable GitHub repository using the in-game Options button or SMAPI console commands.
+[00:37:02 INFO  SMAPI]    Stardew Winter Wonders 1.1.0 by BentleyPlayz | Festive seasonal decorations and winter-themed additions for Stardew Valley.
+[00:37:02 INFO  SMAPI]    Stardew Winter Wonders Showcase 1.0.1 by BentleyPlayz | A clean showcase location for Winter Wonders fences, outfits, decorations, and craftables.
+[00:37:02 INFO  SMAPI]    Tractor Mod 4.24.3 by Pathoschild | Lets you buy a tractor to more efficiently work with crops, clear twigs and rocks, etc.
+[00:37:02 INFO  SMAPI]    Tractor Smash 1.0.0 by BentleyPlayz | Companion for Tractor Mod: while riding the tractor, rocks, trees, stumps, twigs, weeds and bushes in range are smashed and crops are watered, with no tools in hand.
+[00:37:02 INFO  SMAPI]    TwitchChatMod 1.2.1 by Miihau | Adds Twitch Chat to the in game chat.
+[00:37:02 INFO  SMAPI]    Virtual Keyboard 2.1.2 by NRTnarathip | Virtual Keyboard for android
 
-[00:09:06 INFO  SMAPI] Loaded 2 content packs:
-[00:09:06 INFO  SMAPI]    Bentley's Fast Food 3.16.5 by Bentley Playz | for Content Patcher | Adds Cheeseburger, French Fries, Coke, Windex, the Farmhand Snack Pack and Chicken Nuggets, breakfast and seasonal menus, Bentley's Fast Food restaurant on the Bus Stop (walk-in interior, ordering counter menu, dessert corner, arcade), the Restaurant Kiosk and Bentley the restaurant-owner NPC. One mod: this Content part and the Code part (a single DLL) live in the same folder.
-[00:09:06 INFO  SMAPI]    Shardbloom Crystals 1.0.4 by BentleyPlayz | for Content Patcher | Fifteen colorful crystal decorations sold by Robin, with a one-time player letter dedicated to HB (HunnyBwat), whose idea inspired the mod.
+[00:37:02 INFO  SMAPI] Loaded 2 content packs:
+[00:37:02 INFO  SMAPI]    Bentley's Fast Food 3.16.5 by Bentley Playz | for Content Patcher | Adds Cheeseburger, French Fries, Coke, Windex, the Farmhand Snack Pack and Chicken Nuggets, breakfast and seasonal menus, Bentley's Fast Food restaurant on the Bus Stop (walk-in interior, ordering counter menu, dessert corner, arcade), the Restaurant Kiosk and Bentley the restaurant-owner NPC. One mod: this Content part and the Code part (a single DLL) live in the same folder.
+[00:37:02 INFO  SMAPI]    Shardbloom Crystals 1.0.4 by BentleyPlayz | for Content Patcher | Fifteen colorful crystal decorations sold by Robin, with a one-time player letter dedicated to HB (HunnyBwat), whose idea inspired the mod.
 
-[00:09:06 INFO  SMAPI]    Patched game code
-[00:09:06 INFO  SMAPI]    --------------------------------------------------
-[00:09:06 INFO  SMAPI]       These mods directly change the game code. They're more likely to cause errors or bugs in-game; if
-[00:09:06 INFO  SMAPI]       your game has issues, try removing these first. Otherwise you can ignore this warning.
+[00:37:02 INFO  SMAPI]    Patched game code
+[00:37:02 INFO  SMAPI]    --------------------------------------------------
+[00:37:02 INFO  SMAPI]       These mods directly change the game code. They're more likely to cause errors or bugs in-game; if
+[00:37:02 INFO  SMAPI]       your game has issues, try removing these first. Otherwise you can ignore this warning.
 
-[00:09:06 INFO  SMAPI]       - Virtual Keyboard
+[00:37:02 INFO  SMAPI]       - Virtual Keyboard
 
-[00:09:06 TRACE SMAPI]    Direct console access
-[00:09:06 TRACE SMAPI]    --------------------------------------------------
-[00:09:06 TRACE SMAPI]       These mods access the SMAPI console window directly. This is more fragile, and their output may not
-[00:09:06 TRACE SMAPI]       be logged by SMAPI.
+[00:37:02 TRACE SMAPI]    Direct console access
+[00:37:02 TRACE SMAPI]    --------------------------------------------------
+[00:37:02 TRACE SMAPI]       These mods access the SMAPI console window directly. This is more fragile, and their output may not
+[00:37:02 TRACE SMAPI]       be logged by SMAPI.
 
-[00:09:06 TRACE SMAPI]       - Virtual Keyboard
+[00:37:02 TRACE SMAPI]       - Virtual Keyboard
 
-[00:09:06 DEBUG SMAPI]    No update keys
-[00:09:06 DEBUG SMAPI]    --------------------------------------------------
-[00:09:06 DEBUG SMAPI]       These mods have no update keys in their manifest. SMAPI may not notify you about updates for these
-[00:09:06 DEBUG SMAPI]       mods. Consider notifying the mod authors about this problem.
+[00:37:02 DEBUG SMAPI]    No update keys
+[00:37:02 DEBUG SMAPI]    --------------------------------------------------
+[00:37:02 DEBUG SMAPI]       These mods have no update keys in their manifest. SMAPI may not notify you about updates for these
+[00:37:02 DEBUG SMAPI]       mods. Consider notifying the mod authors about this problem.
 
-[00:09:06 DEBUG SMAPI]       - Arcade Anywhere
-[00:09:06 DEBUG SMAPI]       - Bentley's Fast Food
-[00:09:06 DEBUG SMAPI]       - Bentley's Fast Food (code part)
-[00:09:06 DEBUG SMAPI]       - Shardbloom Crystals
-[00:09:06 DEBUG SMAPI]       - SMAPI Log Uploader
-[00:09:06 DEBUG SMAPI]       - Stardew Winter Wonders
-[00:09:06 DEBUG SMAPI]       - Stardew Winter Wonders Showcase
-[00:09:06 DEBUG SMAPI]       - Tractor Smash
-[00:09:06 DEBUG SMAPI]       - Virtual Keyboard
+[00:37:02 DEBUG SMAPI]       - Arcade Anywhere
+[00:37:02 DEBUG SMAPI]       - Bentley's Fast Food
+[00:37:02 DEBUG SMAPI]       - Bentley's Fast Food (code part)
+[00:37:02 DEBUG SMAPI]       - Shardbloom Crystals
+[00:37:02 DEBUG SMAPI]       - SMAPI Log Uploader
+[00:37:02 DEBUG SMAPI]       - Stardew Winter Wonders
+[00:37:02 DEBUG SMAPI]       - Stardew Winter Wonders Showcase
+[00:37:02 DEBUG SMAPI]       - Tractor Smash
+[00:37:02 DEBUG SMAPI]       - Virtual Keyboard
 
-[00:09:06 DEBUG SMAPI] Launching mods...
-[00:09:06 TRACE Tractor Mod] Requested cache invalidation for 'Data/Buildings'.
-[00:09:06 TRACE SMAPI] Invalidated 0 cache entries.
-[00:09:06 TRACE CJB Item Spawner] Started with menu key I.
-[00:09:06 TRACE SMAPI]    Found mod-provided API (ContentPatcher.Framework.ContentPatcherAPI).
-[00:09:06 TRACE CJB Cheats Menu] Started with menu key P.
-[00:09:07 INFO  Bentley's Fast Food (code part)] [DEV] === Bentley's Fast Food loaded (one mod, one DLL). Every mod action is logged with the [DEV] tag. ===
-[00:09:07 INFO  Bentley's Fast Food (code part)] [DEV] mod version = 3.16.2
-[00:09:07 INFO  Bentley's Fast Food (code part)] [DEV] config loaded: WindexDrinkDamage = 10
-[00:09:07 INFO  Bentley's Fast Food (code part)] [DEV] config loaded: WindexSwirlConeDamage = 10
-[00:09:07 INFO  Bentley's Fast Food (code part)] Announcement 3.16.2 loaded (48 blocks).
-[00:09:07 DEBUG Bentley's Fast Food (code part)] Bus Stop guard started (part of Bentley's Fast Food).
-[00:09:07 INFO  Bentley's Fast Food (code part)] [DEV] Entry finished: event handlers and console commands registered (bentley_announcement, bentley_windex_test, bentley_reload_config)
-[00:09:07 INFO  SMAPI Log Uploader] Loaded. Use the Upload SMAPI Log button, or run 'smapi location <owner>/<repository> [branch]' in the SMAPI console.
-[00:09:07 INFO  SMAPI Log Uploader] Current SMAPI log upload destination: bentleyplayz59-creator/StardewWinterWonders (branch: logs).
-[00:09:07 INFO  Arcade Anywhere] Arcade Anywhere loaded. Play Arcade is injected into the vanilla inventory page without Harmony.
-[00:09:07 DEBUG SMAPI] Mods loaded and ready!
-[00:09:07 TRACE SMAPI] Stardew Winter Wonders edited Data/Pants.
-[00:09:07 TRACE SMAPI] Stardew Winter Wonders edited Data/Shirts.
-[00:09:07 TRACE SMAPI] Tractor Mod edited Data/Buildings.
-[00:09:07 TRACE SMAPI] Stardew Winter Wonders Showcase edited Data/Locations.
-[00:09:09 TRACE SMAPI] Stardew Winter Wonders edited Data/Furniture.
-[00:09:09 TRACE SMAPI] Stardew Winter Wonders edited Data/Boots.
-[00:09:09 TRACE SMAPI] Stardew Winter Wonders edited Data/hats.
-[00:09:09 TRACE SMAPI] Starting load cueModificationData...
-[00:09:09 TRACE game] setGameMode( 'titleScreenGameMode (0)' )
-[00:09:09 INFO  SMAPI] Type 'help' for help, or 'help <cmd>' for a command's usage
-[00:09:10 INFO  Bentley's Fast Food (code part)] [DEV] GameLaunched event fired
-[00:09:10 INFO  Bentley's Fast Food (code part)] [DEV] Content Patcher pack BentleyPlayz.FastFoodUsefulStuff loaded = true
-[00:09:10 TRACE game] Registered trigger action handler 'Pathoschild.ContentPatcher_MigrateIds'.
-[00:09:10 TRACE Content Patcher] Requested cache invalidation for all assets matching a predicate.
-[00:09:11 TRACE SMAPI] Content Patcher edited Data/BigCraftables (for the 'Bentley's Fast Food' content pack).
-[00:09:11 TRACE SMAPI] Content Patcher edited Data/Objects (for the 'Bentley's Fast Food' content pack).
-[00:09:11 TRACE SMAPI] Content Patcher edited Data/Characters (for the 'Bentley's Fast Food' content pack).
-[00:09:11 TRACE SMAPI] Content Patcher edited Data/Locations.
-[00:09:11 TRACE SMAPI] Stardew Winter Wonders Showcase edited Data/Locations.
-[00:09:11 TRACE SMAPI] Content Patcher edited Data/Locations (for the 'Bentley's Fast Food' content pack).
-[00:09:11 TRACE SMAPI] Content Patcher edited Data/NPCGiftTastes (for the 'Bentley's Fast Food' content pack).
-[00:09:11 TRACE SMAPI] Content Patcher edited Data/CraftingRecipes (for the 'Bentley's Fast Food' content pack).
-[00:09:11 TRACE SMAPI] Content Patcher edited Data/CookingRecipes (for the 'Bentley's Fast Food' content pack).
-[00:09:11 TRACE SMAPI] Invalidated 8 asset names (Data/BigCraftables, Data/Characters, Data/CookingRecipes, Data/CraftingRecipes, Data/Furniture, Data/Locations, Data/NPCGiftTastes, Data/Objects).
+[00:37:02 DEBUG SMAPI] Launching mods...
+[00:37:02 TRACE Tractor Mod] Requested cache invalidation for 'Data/Buildings'.
+[00:37:02 TRACE SMAPI] Invalidated 0 cache entries.
+[00:37:03 TRACE CJB Item Spawner] Started with menu key I.
+[00:37:03 TRACE SMAPI]    Found mod-provided API (ContentPatcher.Framework.ContentPatcherAPI).
+[00:37:03 TRACE CJB Cheats Menu] Started with menu key P.
+[00:37:03 INFO  Bentley's Fast Food (code part)] [DEV] === Bentley's Fast Food loaded (one mod, one DLL). Every mod action is logged with the [DEV] tag. ===
+[00:37:03 INFO  Bentley's Fast Food (code part)] [DEV] mod version = 3.16.2
+[00:37:03 INFO  Bentley's Fast Food (code part)] [DEV] config loaded: WindexDrinkDamage = 10
+[00:37:03 INFO  Bentley's Fast Food (code part)] [DEV] config loaded: WindexSwirlConeDamage = 10
+[00:37:03 INFO  Bentley's Fast Food (code part)] Announcement 3.16.2 loaded (48 blocks).
+[00:37:03 DEBUG Bentley's Fast Food (code part)] Bus Stop guard started (part of Bentley's Fast Food).
+[00:37:03 INFO  Bentley's Fast Food (code part)] [DEV] Entry finished: event handlers and console commands registered (bentley_announcement, bentley_windex_test, bentley_reload_config)
+[00:37:03 INFO  SMAPI Log Uploader] Loaded. Use the Upload SMAPI Log button, or run 'smapi location <owner>/<repository> [branch]' in the SMAPI console.
+[00:37:03 INFO  SMAPI Log Uploader] Current SMAPI log upload destination: bentleyplayz59-creator/StardewWinterWonders (branch: logs).
+[00:37:03 INFO  Arcade Anywhere] Arcade Anywhere loaded. Play Arcade is injected into the vanilla inventory page without Harmony.
+[00:37:03 DEBUG SMAPI] Mods loaded and ready!
+[00:37:03 TRACE SMAPI] Stardew Winter Wonders edited Data/Pants.
+[00:37:03 TRACE SMAPI] Stardew Winter Wonders edited Data/Shirts.
+[00:37:03 TRACE SMAPI] Tractor Mod edited Data/Buildings.
+[00:37:04 TRACE SMAPI] Stardew Winter Wonders Showcase edited Data/Locations.
+[00:37:04 ERROR Stardew Winter Wonders Showcase] Mod crashed when editing asset 'Data/LocationContexts', which may cause errors in-game. Error details:
+InvalidCastException: The content data of type System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[StardewValley.GameData.LocationContexts.LocationContextData, StardewValley.GameData, Version=1.6.15.3, Culture=neutral, PublicKeyToken=null]] can't be converted to the requested System.Collections.Generic.IDictionary`2[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[StardewWinterWondersShowcase.ModEntry+ShowcaseLocationContextData, StardewWinterWondersShowcase, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]].
+   at StardewModdingAPI.Framework.Content.AssetDataForObject.GetData[IDictionary`2]()
+   at StardewModdingAPI.Framework.Content.AssetDataForObject.AsDictionary[String,ShowcaseLocationContextData]()
+   at StardewWinterWondersShowcase.ModEntry.<>c.<OnAssetRequested>b__8_0(IAssetData asset)
+   at StardewModdingAPI.Framework.ContentManagers.GameContentManager.ApplyEditors[Dictionary`2](IAssetInfo info, IAssetData asset, List`1 editOperations)
+[00:37:05 TRACE SMAPI] Stardew Winter Wonders edited Data/Furniture.
+[00:37:05 TRACE SMAPI] Stardew Winter Wonders edited Data/Boots.
+[00:37:05 TRACE SMAPI] Stardew Winter Wonders edited Data/hats.
+[00:37:05 ERROR Stardew Winter Wonders Showcase] Mod crashed when editing asset 'Data/Mannequins', which may cause errors in-game. Error details:
+InvalidCastException: The content data of type System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[StardewValley.GameData.MannequinData, StardewValley.GameData, Version=1.6.15.3, Culture=neutral, PublicKeyToken=null]] can't be converted to the requested System.Collections.Generic.IDictionary`2[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[StardewWinterWondersShowcase.ModEntry+ShowcaseMannequinData, StardewWinterWondersShowcase, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]].
+   at StardewModdingAPI.Framework.Content.AssetDataForObject.GetData[IDictionary`2]()
+   at StardewModdingAPI.Framework.Content.AssetDataForObject.AsDictionary[String,ShowcaseMannequinData]()
+   at StardewWinterWondersShowcase.ModEntry.<>c.<OnAssetRequested>b__8_1(IAssetData asset)
+   at StardewModdingAPI.Framework.ContentManagers.GameContentManager.ApplyEditors[Dictionary`2](IAssetInfo info, IAssetData asset, List`1 editOperations)
+[00:37:05 TRACE SMAPI] Starting load cueModificationData...
+[00:37:05 TRACE game] setGameMode( 'titleScreenGameMode (0)' )
+[00:37:06 INFO  SMAPI] Type 'help' for help, or 'help <cmd>' for a command's usage
+[00:37:06 INFO  Bentley's Fast Food (code part)] [DEV] GameLaunched event fired
+[00:37:06 INFO  Bentley's Fast Food (code part)] [DEV] Content Patcher pack BentleyPlayz.FastFoodUsefulStuff loaded = true
+[00:37:06 TRACE game] Registered trigger action handler 'Pathoschild.ContentPatcher_MigrateIds'.
+[00:37:07 TRACE Content Patcher] Requested cache invalidation for all assets matching a predicate.
+[00:37:07 TRACE SMAPI] Content Patcher edited Data/BigCraftables (for the 'Bentley's Fast Food' content pack).
+[00:37:07 TRACE SMAPI] Content Patcher edited Data/Objects (for the 'Bentley's Fast Food' content pack).
+[00:37:07 TRACE SMAPI] Content Patcher edited Data/Characters (for the 'Bentley's Fast Food' content pack).
+[00:37:08 TRACE SMAPI] Content Patcher edited Data/Locations.
+[00:37:08 TRACE SMAPI] Stardew Winter Wonders Showcase edited Data/Locations.
+[00:37:08 TRACE SMAPI] Content Patcher edited Data/Locations (for the 'Bentley's Fast Food' content pack).
+[00:37:08 TRACE SMAPI] Content Patcher edited Data/NPCGiftTastes (for the 'Bentley's Fast Food' content pack).
+[00:37:08 TRACE SMAPI] Content Patcher edited Data/CraftingRecipes (for the 'Bentley's Fast Food' content pack).
+[00:37:08 TRACE SMAPI] Content Patcher edited Data/CookingRecipes (for the 'Bentley's Fast Food' content pack).
+[00:37:08 TRACE SMAPI] Invalidated 8 asset names (Data/BigCraftables, Data/Characters, Data/CookingRecipes, Data/CraftingRecipes, Data/Furniture, Data/Locations, Data/NPCGiftTastes, Data/Objects).
 Propagated 8 core assets (Data/BigCraftables, Data/Characters, Data/CookingRecipes, Data/CraftingRecipes, Data/Furniture, Data/Locations, Data/NPCGiftTastes, Data/Objects).
-[00:09:13 TRACE SMAPI] Stardew Winter Wonders edited Data/Furniture.
-[00:09:13 TRACE SMAPI] Content Patcher edited Data/Furniture (for the 'Shardbloom Crystals' content pack).
-[00:09:21 TRACE game] Loading manifest...
-[00:09:21 TRACE game] EnsureManifestInitialized() finished, elapsed = '00:00:00.0670129'
-[00:09:25 TRACE game] gameMode was 'titleScreenGameMode (0)', set to 'loadingMode (6)'.
-[00:09:25 TRACE SMAPI] Game loader with AndroidSaveLoader currentLoader.MoveNext()
-[00:09:25 TRACE SMAPI] Try StartTask name: 'Load_ReadSave' on Android SModHook
-[00:09:25 TRACE SMAPI] Starting Task On Background id: 'Load_ReadSave'
-[00:09:36 TRACE SMAPI] Completed Task On Background id: Load_ReadSave in 11482.1142ms
-[00:09:37 TRACE SMAPI] Try StartTask name: 'Load_LoadForNewGame' on Android SModHook
-[00:09:37 TRACE SMAPI] Starting Task On Background id: 'Load_LoadForNewGame'
-[00:09:39 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
-[00:09:41 TRACE SMAPI] Stardew Winter Wonders Showcase loaded asset 'Maps/BentleyPlayz.StardewWinterWondersShowcase_Showcase'.
-[00:09:41 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior' (for the 'Bentley's Fast Food' content pack).
-[00:09:41 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior (for the 'Bentley's Fast Food' content pack).
-[00:09:41 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_BentleyBedroom' (for the 'Bentley's Fast Food' content pack).
-[00:09:41 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_BentleyBedroom (for the 'Bentley's Fast Food' content pack).
-[00:09:41 TRACE SMAPI] Completed Task On Background id: Load_LoadForNewGame in 4727.7336ms
-[00:09:41 TRACE SMAPI] Try StartTask name: 'Load_Farmer' on Android SModHook
-[00:09:41 TRACE SMAPI] Starting Task On Background id: 'Load_Farmer'
-[00:09:41 TRACE SMAPI] Completed Task On Background id: Load_Farmer in 1.2978ms
-[00:09:41 TRACE SMAPI] Try StartTask name: 'Load_Locations' on Android SModHook
-[00:09:41 TRACE SMAPI] Starting Task On Background id: 'Load_Locations'
-[00:09:41 TRACE SMAPI] Content Patcher edited Data/ChairTiles (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Content Patcher loaded asset 'Portraits/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Content Patcher loaded asset 'Characters/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Content Patcher loaded asset 'Portraits/BentleyPlayz.FastFoodUsefulStuff_Bentley_Winter' (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Content Patcher loaded asset 'Characters/BentleyPlayz.FastFoodUsefulStuff_Bentley_Winter' (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
-[00:09:46 TRACE SMAPI] Completed Task On Background id: Load_Locations in 4570.904ms
-[00:09:46 TRACE game] gameMode was 'loadingMode (6)', set to 'playingGameMode (3)'.
-[00:09:47 TRACE game] setGameMode( 'playingGameMode (3)' )
-[00:09:47 TRACE SMAPI] Game loader done.
-[00:09:47 TRACE SMAPI] Content Patcher edited Data/animationDescriptions (for the 'Bentley's Fast Food' content pack).
-[00:09:47 TRACE SMAPI] Content Patcher edited Data/TriggerActions (for the 'Bentley's Fast Food' content pack).
-[00:09:47 TRACE SMAPI] Content Patcher edited Data/TriggerActions (for the 'Shardbloom Crystals' content pack).
-[00:09:48 TRACE SMAPI] Context: loaded save 'Winter_456885879', starting winter 5 Y1, locale set to . Single-player.
-[00:09:48 TRACE SMAPI] Try OnLoadStageChanged to Ready
-[00:09:48 TRACE SMAPI] Try raise SaveLoaded
-[00:09:48 TRACE CJB Cheats Menu] Requested cache invalidation for 'Data/Crops'.
-[00:09:48 TRACE SMAPI] CJB Cheats Menu edited Data/Crops.
-[00:09:48 TRACE SMAPI] Invalidated 1 asset names (Data/Crops).
+[00:37:12 TRACE SMAPI] Stardew Winter Wonders edited Data/Furniture.
+[00:37:12 TRACE SMAPI] Content Patcher edited Data/Furniture (for the 'Shardbloom Crystals' content pack).
+[00:37:19 TRACE game] Loading manifest...
+[00:37:19 TRACE game] EnsureManifestInitialized() finished, elapsed = '00:00:00.0622516'
+[00:37:22 TRACE game] gameMode was 'titleScreenGameMode (0)', set to 'loadingMode (6)'.
+[00:37:23 TRACE SMAPI] Game loader with AndroidSaveLoader currentLoader.MoveNext()
+[00:37:23 TRACE SMAPI] Try StartTask name: 'Load_ReadSave' on Android SModHook
+[00:37:23 TRACE SMAPI] Starting Task On Background id: 'Load_ReadSave'
+[00:37:33 TRACE SMAPI] Completed Task On Background id: Load_ReadSave in 10108.1509ms
+[00:37:33 TRACE SMAPI] Try StartTask name: 'Load_LoadForNewGame' on Android SModHook
+[00:37:33 TRACE SMAPI] Starting Task On Background id: 'Load_LoadForNewGame'
+[00:37:35 TRACE SMAPI] Content Patcher edited Maps/BusStop (for the 'Bentley's Fast Food' content pack).
+[00:37:37 TRACE SMAPI] Stardew Winter Wonders Showcase loaded asset 'Maps/BentleyPlayz.StardewWinterWondersShowcase_Showcase'.
+[00:37:37 ERROR game] Location BentleyPlayz.StardewWinterWondersShowcase_Showcase has invalid LocationContext map property 'BentleyPlayz.StardewWinterWondersShowcase.Spring', ignoring value.
+[00:37:37 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior' (for the 'Bentley's Fast Food' content pack).
+[00:37:37 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_FastFoodInterior (for the 'Bentley's Fast Food' content pack).
+[00:37:37 TRACE SMAPI] Content Patcher loaded asset 'Maps/BentleyPlayz.FastFoodUsefulStuff_BentleyBedroom' (for the 'Bentley's Fast Food' content pack).
+[00:37:37 TRACE SMAPI] Content Patcher edited Maps/BentleyPlayz.FastFoodUsefulStuff_BentleyBedroom (for the 'Bentley's Fast Food' content pack).
+[00:37:37 TRACE SMAPI] Completed Task On Background id: Load_LoadForNewGame in 4478.4668ms
+[00:37:37 TRACE SMAPI] Try StartTask name: 'Load_Farmer' on Android SModHook
+[00:37:37 TRACE SMAPI] Starting Task On Background id: 'Load_Farmer'
+[00:37:37 TRACE SMAPI] Completed Task On Background id: Load_Farmer in 0.4052ms
+[00:37:37 TRACE SMAPI] Try StartTask name: 'Load_Locations' on Android SModHook
+[00:37:37 TRACE SMAPI] Starting Task On Background id: 'Load_Locations'
+[00:37:37 TRACE SMAPI] Content Patcher edited Data/ChairTiles (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Content Patcher loaded asset 'Portraits/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Content Patcher loaded asset 'Characters/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot' (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_RestaurantRobot (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Content Patcher loaded asset 'Portraits/BentleyPlayz.FastFoodUsefulStuff_Bentley_Winter' (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Content Patcher loaded asset 'Characters/BentleyPlayz.FastFoodUsefulStuff_Bentley_Winter' (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Content Patcher loaded asset 'Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Content Patcher edited Characters/schedules/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
+[00:37:42 TRACE SMAPI] Completed Task On Background id: Load_Locations in 5116.034ms
+[00:37:43 TRACE game] gameMode was 'loadingMode (6)', set to 'playingGameMode (3)'.
+[00:37:44 TRACE game] setGameMode( 'playingGameMode (3)' )
+[00:37:44 TRACE SMAPI] Game loader done.
+[00:37:44 TRACE SMAPI] Content Patcher edited Data/animationDescriptions (for the 'Bentley's Fast Food' content pack).
+[00:37:44 TRACE SMAPI] Content Patcher edited Data/TriggerActions (for the 'Bentley's Fast Food' content pack).
+[00:37:44 TRACE SMAPI] Content Patcher edited Data/TriggerActions (for the 'Shardbloom Crystals' content pack).
+[00:37:44 TRACE SMAPI] Context: loaded save 'Winter_456885879', starting winter 5 Y1, locale set to . Single-player.
+[00:37:44 TRACE SMAPI] Try OnLoadStageChanged to Ready
+[00:37:44 TRACE SMAPI] Try raise SaveLoaded
+[00:37:44 TRACE CJB Cheats Menu] Requested cache invalidation for 'Data/Crops'.
+[00:37:44 TRACE SMAPI] CJB Cheats Menu edited Data/Crops.
+[00:37:44 TRACE SMAPI] Invalidated 1 asset names (Data/Crops).
 Propagated 1 core assets (Data/Crops).
-[00:09:48 INFO  Bentley's Fast Food (code part)] [DEV] SaveLoaded event fired
-[00:09:48 INFO  Bentley's Fast Food (code part)] Announcement 3.16.2 loaded (48 blocks).
-[00:09:48 INFO  TwitchChatMod] Connecting to Twitch IRC (TLS) on port 6697...
-[00:09:48 INFO  Bentley's Fast Food (code part)] Update announcement already seen for this save.
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'Buildings/Shipping Bin'.
-[00:09:48 TRACE SMAPI] Invalidated 0 cache entries.
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'Buildings/Silo'.
-[00:09:48 TRACE SMAPI] Invalidated 0 cache entries.
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Cursors'.
-[00:09:48 TRACE SMAPI] Stardew Winter Wonders edited LooseSprites/Cursors.
-[00:09:48 TRACE SMAPI] Invalidated 1 asset names (LooseSprites/Cursors).
+[00:37:44 INFO  Bentley's Fast Food (code part)] [DEV] SaveLoaded event fired
+[00:37:44 INFO  TwitchChatMod] Connecting to Twitch IRC (TLS) on port 6697...
+[00:37:44 INFO  Bentley's Fast Food (code part)] Announcement 3.16.2 loaded (48 blocks).
+[00:37:45 INFO  Bentley's Fast Food (code part)] Update announcement already seen for this save.
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'Buildings/Shipping Bin'.
+[00:37:45 TRACE SMAPI] Invalidated 0 cache entries.
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'Buildings/Silo'.
+[00:37:45 TRACE SMAPI] Invalidated 0 cache entries.
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Cursors'.
+[00:37:45 TRACE SMAPI] Stardew Winter Wonders edited LooseSprites/Cursors.
+[00:37:45 TRACE SMAPI] Invalidated 1 asset names (LooseSprites/Cursors).
 Propagated 1 core assets (LooseSprites/Cursors).
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'Maps/island_tilesheet_1'.
-[00:09:48 TRACE SMAPI] Stardew Winter Wonders edited Maps/island_tilesheet_1.
-[00:09:48 TRACE SMAPI] Invalidated 1 asset names (Maps/island_tilesheet_1).
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'Maps/island_tilesheet_1'.
+[00:37:45 TRACE SMAPI] Stardew Winter Wonders edited Maps/island_tilesheet_1.
+[00:37:45 TRACE SMAPI] Invalidated 1 asset names (Maps/island_tilesheet_1).
 Propagated 1 core assets (Maps/island_tilesheet_1).
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'TileSheets/Craftables'.
-[00:09:48 TRACE SMAPI] Stardew Winter Wonders edited TileSheets/Craftables.
-[00:09:48 TRACE SMAPI] Invalidated 1 asset names (TileSheets/Craftables).
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'TileSheets/Craftables'.
+[00:37:45 TRACE SMAPI] Stardew Winter Wonders edited TileSheets/Craftables.
+[00:37:45 TRACE SMAPI] Invalidated 1 asset names (TileSheets/Craftables).
 Propagated 1 core assets (TileSheets/Craftables).
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'Maps/springobjects'.
-[00:09:48 TRACE SMAPI] Stardew Winter Wonders edited Maps/springobjects.
-[00:09:48 TRACE SMAPI] Invalidated 1 asset names (Maps/springobjects).
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'Maps/springobjects'.
+[00:37:45 TRACE SMAPI] Stardew Winter Wonders edited Maps/springobjects.
+[00:37:45 TRACE SMAPI] Invalidated 1 asset names (Maps/springobjects).
 Propagated 1 core assets (Maps/springobjects).
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Fence1'.
-[00:09:48 TRACE SMAPI] Invalidated 0 cache entries.
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Fence2'.
-[00:09:48 TRACE SMAPI] Invalidated 0 cache entries.
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Fence3'.
-[00:09:48 TRACE SMAPI] Invalidated 0 cache entries.
-[00:09:48 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Fence5'.
-[00:09:48 TRACE SMAPI] Invalidated 0 cache entries.
-[00:09:48 INFO  Stardew Winter Wonders] Jolly Hat registered: (H)BentleyPlayz.StardewWinterWonders_JollyHat, name 'Jolly Hat', texture 'Characters\Farmer\hats', sprite index 25.
-[00:09:48 INFO  Stardew Winter Wonders] Elf outfit item registered: (H)BentleyPlayz.StardewWinterWonders_ElfHat, name 'Elf Hat', texture 'Mods\BentleyPlayz.StardewWinterWonders\ElfHat', sprite index 0.
-[00:09:48 INFO  Stardew Winter Wonders] Elf outfit item registered: (S)BentleyPlayz.StardewWinterWonders_ElfShirt, name 'Elf Tunic', texture 'Mods/BentleyPlayz.StardewWinterWonders/ElfShirt', sprite index 0.
-[00:09:48 INFO  Stardew Winter Wonders] Elf outfit item registered: (P)BentleyPlayz.StardewWinterWonders_ElfPants, name 'Elf Pants', texture 'Characters\Farmer\pants', sprite index 0.
-[00:09:48 INFO  Stardew Winter Wonders] Elf outfit item registered: (B)BentleyPlayz.StardewWinterWonders_ElfBoots, name 'Elf Boots', texture 'Mods\BentleyPlayz.StardewWinterWonders\ElfBoots', sprite index 0.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:48 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)322 failed: Can't create item ID '(O)322' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)325 failed: Can't create item ID '(O)325' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 TRACE Stardew Winter Wonders Showcase] Placed Wood fence ring.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)323 failed: Can't create item ID '(O)323' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)325 failed: Can't create item ID '(O)325' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 TRACE Stardew Winter Wonders Showcase] Placed Stone fence ring.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)324 failed: Can't create item ID '(O)324' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)325 failed: Can't create item ID '(O)325' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 TRACE Stardew Winter Wonders Showcase] Placed Iron fence ring.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)298 failed: Can't create item ID '(O)298' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 WARN  Stardew Winter Wonders Showcase] Fence (O)325 failed: Can't create item ID '(O)325' as a Fence type because it's a StardewValley.Object instance.
-[00:09:49 TRACE Stardew Winter Wonders Showcase] Placed Hardwood fence ring.
-[00:09:49 TRACE SMAPI] Stardew Winter Wonders loaded asset 'Mods/BentleyPlayz.StardewWinterWonders/FestivalDecorations'.
-[00:09:49 INFO  Stardew Winter Wonders Showcase] Showcase initialized. Warp with: debug warp BentleyPlayz.StardewWinterWondersShowcase_Showcase 64 15
-[00:09:49 TRACE SMAPI] Try raise DayStarted
-[00:09:49 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Garage'.
-[00:09:49 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/BuffIcon'.
-[00:09:49 TRACE Tractor Mod] Requested cache invalidation for 'Mods/Pathoschild.TractorMod/Garage'.
-[00:09:49 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Garage'.
-[00:09:49 TRACE SMAPI] Invalidated 1 asset names (Mods/Pathoschild.TractorMod/Garage).
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Fence1'.
+[00:37:45 TRACE SMAPI] Invalidated 0 cache entries.
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Fence2'.
+[00:37:45 TRACE SMAPI] Invalidated 0 cache entries.
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Fence3'.
+[00:37:45 TRACE SMAPI] Invalidated 0 cache entries.
+[00:37:45 TRACE Stardew Winter Wonders] Requested cache invalidation for 'LooseSprites/Fence5'.
+[00:37:45 TRACE SMAPI] Invalidated 0 cache entries.
+[00:37:45 INFO  Stardew Winter Wonders] Jolly Hat registered: (H)BentleyPlayz.StardewWinterWonders_JollyHat, name 'Jolly Hat', texture 'Characters\Farmer\hats', sprite index 25.
+[00:37:45 INFO  Stardew Winter Wonders] Elf outfit item registered: (H)BentleyPlayz.StardewWinterWonders_ElfHat, name 'Elf Hat', texture 'Mods\BentleyPlayz.StardewWinterWonders\ElfHat', sprite index 0.
+[00:37:45 INFO  Stardew Winter Wonders] Elf outfit item registered: (S)BentleyPlayz.StardewWinterWonders_ElfShirt, name 'Elf Tunic', texture 'Mods/BentleyPlayz.StardewWinterWonders/ElfShirt', sprite index 0.
+[00:37:45 INFO  Stardew Winter Wonders] Elf outfit item registered: (P)BentleyPlayz.StardewWinterWonders_ElfPants, name 'Elf Pants', texture 'Characters\Farmer\pants', sprite index 0.
+[00:37:45 INFO  Stardew Winter Wonders] Elf outfit item registered: (B)BentleyPlayz.StardewWinterWonders_ElfBoots, name 'Elf Boots', texture 'Mods\BentleyPlayz.StardewWinterWonders\ElfBoots', sprite index 0.
+[00:37:45 TRACE Stardew Winter Wonders Showcase] Placed Wood fence ring.
+[00:37:45 TRACE Stardew Winter Wonders Showcase] Placed Stone fence ring.
+[00:37:45 TRACE Stardew Winter Wonders Showcase] Placed Iron fence ring.
+[00:37:45 TRACE Stardew Winter Wonders Showcase] Placed Hardwood fence ring.
+[00:37:45 TRACE SMAPI] Stardew Winter Wonders loaded asset 'Mods/BentleyPlayz.StardewWinterWonders/FestivalDecorations'.
+[00:37:45 INFO  Stardew Winter Wonders Showcase] Showcase initialized. Warp with: debug warp BentleyPlayz.StardewWinterWondersShowcase_Showcase 64 15
+[00:37:45 TRACE SMAPI] Try raise DayStarted
+[00:37:46 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Garage'.
+[00:37:46 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/BuffIcon'.
+[00:37:46 TRACE Tractor Mod] Requested cache invalidation for 'Mods/Pathoschild.TractorMod/Garage'.
+[00:37:46 TRACE SMAPI] Tractor Mod loaded asset 'Mods/Pathoschild.TractorMod/Garage'.
+[00:37:46 TRACE SMAPI] Invalidated 1 asset names (Mods/Pathoschild.TractorMod/Garage).
 Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
-[00:09:49 TRACE Tractor Mod] Requested cache invalidation for 'Mods/Pathoschild.TractorMod/Tractor'.
-[00:09:49 TRACE SMAPI] Invalidated 0 cache entries.
-[00:09:49 INFO  Bentley's Fast Food (code part)] [DEV] world ready = true
-[00:09:50 INFO  TwitchChatMod] Joined channel: #bentleyforgothispassword
-[00:09:53 INFO  Stardew Winter Wonders] Installation notice dismissed for save 'Winter_456885879/-1695697970162655984'.
-[00:09:56 TRACE game] Warping to Farm
-[00:09:56 TRACE SMAPI] Stardew Winter Wonders edited Buildings/Shipping Bin.
-[00:10:01 INFO  SMAPI] $>opencommand
-[00:10:03 TRACE SMAPI] Content Patcher loaded asset 'Characters/Dialogue/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
-[00:10:03 TRACE SMAPI] Content Patcher edited Characters/Dialogue/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
-[00:10:06 INFO  Bentley's Fast Food (code part)] [DEV] heartbeat (mod alive), ticks so far = 1800
-[00:10:08 INFO  SMAPI] $>debug warp BentleyPlayz.StardewWinterWondersShowcase_Showcase 64 15
-[00:10:08 TRACE game] Warping to BentleyPlayz.StardewWinterWondersShowcase_Showcase
-[00:10:08 INFO  game] Warping Game1.player to BentleyPlayz.StardewWinterWondersShowcase_Showcase at 64, 15
-[00:10:08 INFO  Console Commands] Sent debug command to the game, but there was no output.
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:37:46 TRACE Tractor Mod] Requested cache invalidation for 'Mods/Pathoschild.TractorMod/Tractor'.
+[00:37:46 TRACE SMAPI] Invalidated 0 cache entries.
+[00:37:46 INFO  Bentley's Fast Food (code part)] [DEV] world ready = true
+[00:37:47 INFO  TwitchChatMod] Joined channel: #bentleyforgothispassword
+[00:37:47 INFO  SMAPI] $>opencommand
+[00:37:54 TRACE SMAPI] Content Patcher loaded asset 'Characters/Dialogue/BentleyPlayz.FastFoodUsefulStuff_Bentley' (for the 'Bentley's Fast Food' content pack).
+[00:37:54 TRACE SMAPI] Content Patcher edited Characters/Dialogue/BentleyPlayz.FastFoodUsefulStuff_Bentley (for the 'Bentley's Fast Food' content pack).
+[00:38:02 INFO  Bentley's Fast Food (code part)] [DEV] heartbeat (mod alive), ticks so far = 1800
+[00:38:04 INFO  SMAPI] $>opencommand
+[00:38:11 INFO  SMAPI] $>debug warp BentleyPlayz.StardewWinterWondersShowcase_Showcase 64 15
+
+[00:38:11 TRACE game] Warping to BentleyPlayz.StardewWinterWondersShowcase_Showcase
+[00:38:11 INFO  game] Warping Game1.player to BentleyPlayz.StardewWinterWondersShowcase_Showcase at 64, 15
+[00:38:11 INFO  Console Commands] Sent debug command to the game, but there was no output.
+[00:38:12 TRACE SMAPI] Stardew Winter Wonders edited LooseSprites/Fence3.
+[00:38:12 TRACE SMAPI] Stardew Winter Wonders edited LooseSprites/Fence5.
+[00:38:12 TRACE SMAPI] Stardew Winter Wonders edited LooseSprites/Fence1.
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -363,8 +282,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -372,8 +291,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -381,8 +300,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -390,8 +309,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -399,8 +318,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -408,8 +327,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -417,8 +336,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -426,8 +345,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -435,8 +354,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -444,8 +363,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -453,8 +372,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -462,8 +381,9 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 TRACE SMAPI] Stardew Winter Wonders edited LooseSprites/Fence2.
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -471,8 +391,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -480,8 +400,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -489,8 +409,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -498,8 +418,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -507,8 +427,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -516,8 +436,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -525,8 +445,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -534,8 +454,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -543,8 +463,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -552,8 +472,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -561,8 +481,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -570,8 +490,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -579,8 +499,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -588,8 +508,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -597,8 +517,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -606,8 +526,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -615,8 +535,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -624,8 +544,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -633,8 +553,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:14 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -642,8 +562,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:14 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -651,8 +571,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -660,8 +580,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -669,8 +589,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -678,8 +598,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -687,8 +607,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -696,8 +616,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -705,8 +625,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -714,8 +634,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -723,8 +643,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -732,8 +652,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -741,8 +661,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -750,8 +670,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -759,8 +679,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:10 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -768,8 +688,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:10 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -777,8 +697,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -786,8 +706,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -795,8 +715,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -804,8 +724,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -813,8 +733,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -822,8 +742,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -831,8 +751,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -840,8 +760,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -849,8 +769,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -858,8 +778,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -867,8 +787,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -876,8 +796,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -885,8 +805,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -894,8 +814,8 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 TRACE SMAPI] Recovering sprite batch from error...
-[00:10:11 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
+[00:38:15 TRACE SMAPI] Recovering sprite batch from error...
+[00:38:15 ERROR SMAPI] An error occurred in the game's draw loop: NullReferenceException: Object reference not set to an instance of an object
    at StardewValley.Objects.Mannequin.<GetFarmerForRendering>g__CreateInstance|37_0()
    at StardewValley.Objects.Mannequin.GetFarmerForRendering()
    at StardewValley.Objects.Mannequin.draw(SpriteBatch spriteBatch, Int32 x, Int32 y, Single alpha)
@@ -903,4 +823,4 @@ Propagated 1 core assets (Mods/Pathoschild.TractorMod/Garage).
    at StardewValley.Game1.DrawWorld(GameTime time, RenderTarget2D target_screen)
    at StardewValley.Game1._draw(GameTime gameTime, RenderTarget2D target_screen)
    at StardewModdingAPI.Framework.SGame._draw(GameTime gameTime, RenderTarget2D target_screen)
-[00:10:11 CRITICAL SMAPI] The game crashed when drawing, and SMAPI was unable to recover the game.
+[00:38:15 CRITICAL SMAPI] The game crashed when drawing, and SMAPI was unable to recover the game.
