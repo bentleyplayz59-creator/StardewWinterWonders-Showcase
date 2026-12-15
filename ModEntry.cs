@@ -26,7 +26,8 @@ namespace StardewWinterWondersShowcase
   private const string MaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin";
   private const string FemaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin";
   private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v8";
-  private const string SignFlag="BentleyPlayz.StardewWinterWondersShowcase.Signs.v2";
+  private const string SignFlag="BentleyPlayz.StardewWinterWondersShowcase.Signs.v3";
+  private const string ShowcaseSignKey="BentleyPlayz.StardewWinterWondersShowcase.GeneratedSign";
   private const string ShowcaseBuildingKey="BentleyPlayz.StardewWinterWondersShowcase.ShowcaseBuilding";
   private const string ShowcaseReturnDoorKey="BentleyPlayz.StardewWinterWondersShowcase.ShowcaseReturnDoor";
   private const string EntranceDoorId="BentleyPlayz.StardewWinterWondersShowcase_EntranceDoor";
@@ -344,13 +345,16 @@ namespace StardewWinterWondersShowcase
    }
    catch(Exception ex){Monitor.Log("Couldn't place the permanent Showcase return door: "+ex,LogLevel.Error);}
   }
-  // Add one vanilla Text Sign beside each displayed showcase item. Signs are placed only
-  // after all display objects have spawned, so they cannot block another display item.
+  // Add one vanilla Text Sign beside every displayed item. Existing generated labels are
+  // removed during the v3 migration so overlapping v2 signs can be repositioned safely.
   private void AddItemSigns(GameLocation loc)
   {
    if(!Context.IsMainPlayer)return;
-
-   // Furniture decorations: one descriptive sign for every individual decoration.
+   foreach(var pair in new List<KeyValuePair<Vector2,SObject>>(loc.objects.Pairs))
+   {
+    if(pair.Value is Sign oldSign && (oldSign.modData.ContainsKey(ShowcaseSignKey)||IsLegacyShowcaseSign(oldSign.signText.Value)))
+     loc.objects.Remove(pair.Key);
+   }
    foreach(Furniture furniture in loc.furniture)
    {
     string id=furniture.ItemId;
@@ -358,128 +362,126 @@ namespace StardewWinterWondersShowcase
     string key=id.Substring("BentleyPlayz.StardewWinterWonders_".Length);
     string label=key switch
     {
-     "ChristmasTree"=>"Placeable Winter Tree",
-     "PresentRed"=>"Placeable Red Present",
-     "PresentGreen"=>"Placeable Green Present",
-     "PresentBlue"=>"Placeable Blue Present",
-     "PartyCrackers"=>"Placeable Party Crackers",
-     "GoldStar"=>"Placeable Gold Star",
-     "TallCandyCane"=>"Placeable Tall Candy Cane",
-     "ShortCandyCane"=>"Placeable Short Candy Cane",
-     "GarlandFence"=>"Placeable Garland Fence",
-     "GarlandFenceSide"=>"Placeable Garland Fence Side",
-     "FeastTableLong"=>"Placeable Feast Table",
-     "FestiveRug"=>"Placeable Festive Rug",
-     "ChairLeft"=>"Placeable Festive Chair",
-     "StumpTable"=>"Placeable Stump Table",
-     "ChairRight"=>"Placeable Festive Chair",
-     "Igloo"=>"Placeable Igloo",
-     "IceSerpent"=>"Placeable Ice Serpent",
-     "IceSlime"=>"Placeable Ice Slime",
-     "IceCastle"=>"Placeable Ice Castle",
-     "SnowmanTopHat"=>"Placeable Top Hat Snowman",
-     "SnowmanThin"=>"Placeable Snowman",
-     "SnowMound"=>"Placeable Snow Mound",
-     "SnowmanGreenHat"=>"Placeable Green Hat Snowman",
-     "FrostedTree"=>"Placeable Frosted Tree",
-     "FrostedBush"=>"Placeable Frosted Bush",
-     "FrostedBushSmall"=>"Placeable Small Frosted Bush",
-     "SnowySpringRider"=>"Placeable Snowy Spring Rider",
-     "SnowSandbox"=>"Placeable Snow Sandbox",
+     "ChristmasTree"=>"Placeable Winter Tree","PresentRed"=>"Placeable Red Present",
+     "PresentGreen"=>"Placeable Green Present","PresentBlue"=>"Placeable Blue Present",
+     "PartyCrackers"=>"Placeable Party Crackers","GoldStar"=>"Placeable Gold Star",
+     "TallCandyCane"=>"Placeable Tall Candy Cane","ShortCandyCane"=>"Placeable Short Candy Cane",
+     "GarlandFence"=>"Placeable Garland Fence","GarlandFenceSide"=>"Placeable Garland Fence Side",
+     "FeastTableLong"=>"Placeable Feast Table","FestiveRug"=>"Placeable Festive Rug",
+     "ChairLeft"=>"Placeable Festive Chair (Left)","StumpTable"=>"Placeable Stump Table",
+     "ChairRight"=>"Placeable Festive Chair (Right)","Igloo"=>"Placeable Igloo",
+     "IceSerpent"=>"Placeable Ice Serpent","IceSlime"=>"Placeable Ice Slime",
+     "IceCastle"=>"Placeable Ice Castle","SnowmanTopHat"=>"Placeable Top Hat Snowman",
+     "SnowmanThin"=>"Placeable Snowman","SnowMound"=>"Placeable Snow Mound",
+     "SnowmanGreenHat"=>"Placeable Green Hat Snowman","FrostedTree"=>"Placeable Frosted Tree",
+     "FrostedBush"=>"Placeable Frosted Bush","FrostedBushSmall"=>"Placeable Small Frosted Bush",
+     "SnowySpringRider"=>"Placeable Snowy Spring Rider","SnowSandbox"=>"Placeable Snow Sandbox",
      _=>"Placeable Winter Wonders Decoration"
     };
-    TryPlaceTextSign(loc,furniture.TileLocation,label);
+    TryPlaceTextSign(loc,furniture.getBoundingBox(),label);
    }
-
-   // Big craftables and mannequins each receive their own label.
    foreach(var pair in new List<KeyValuePair<Vector2,SObject>>(loc.objects.Pairs))
    {
     SObject item=pair.Value;
-    if(item is Sign)continue;
-    if(item is Fence)continue; // The four fence displays are labelled once each below.
-    string label;
-    if(item is Mannequin)
-      label="Winter Wonders Clothing Mannequin";
-    else
+    if(item is Sign||item is Fence)continue;
+    string label=item switch
     {
-      string id=item.QualifiedItemId;
-      label=id switch
-      {
-       "(BC)13"=>"Placeable Winter Wonders Craftable",
-       "(BC)HeavyFurnace"=>"Placeable Heavy Furnace",
-       "(BC)163"=>"Placeable Winter Wonders Craftable",
-       "(BC)130"=>"Placeable Winter Wonders Craftable",
-       "(BC)232"=>"Placeable Winter Wonders Craftable",
-       "(BC)256"=>"Placeable Winter Wonders Craftable",
-       "(BC)BigChest"=>"Placeable Big Chest",
-       "(BC)BigStoneChest"=>"Placeable Big Stone Chest",
-       "(BC)248"=>"Placeable Winter Wonders Craftable",
-       _=>string.Empty
-      };
-    }
-    if(!string.IsNullOrEmpty(label))TryPlaceTextSign(loc,pair.Key,label);
+     Mannequin=>"Winter Wonders Clothing Mannequin",
+     _=>item.QualifiedItemId switch
+     {
+      "(BC)13"=>"Placeable Winter Furnace","(BC)HeavyFurnace"=>"Placeable Heavy Furnace",
+      "(BC)163"=>"Placeable Winter Cask","(BC)130"=>"Placeable Winter Chest",
+      "(BC)232"=>"Placeable Winter Stone Chest","(BC)256"=>"Placeable Winter Junimo Chest",
+      "(BC)304"=>"Placeable Winter Big Chest","(BC)328"=>"Placeable Winter Big Stone Chest",
+      "(BC)248"=>"Placeable Mini-Shipping Bin",_=>string.Empty
+     }
+    };
+    if(!string.IsNullOrEmpty(label))
+     TryPlaceTextSign(loc,new Rectangle((int)pair.Key.X*64,(int)pair.Key.Y*64,64,64),label);
    }
-
-   // One sign per fence-ring display, rather than a sign on every fence tile.
    string[] fenceLabels={"Wood Fence Display","Stone Fence Display","Iron Fence Display","Hardwood Fence Display"};
    int[] fenceCenters={10,29,50,70};
-   for(int i=0;i<fenceCenters.Length;i++)
-    TryPlaceTextSign(loc,new Vector2(fenceCenters[i],14),fenceLabels[i]);
-
+   for(int i=0;i<fenceCenters.Length;i++)TryPlaceTextSign(loc,new Vector2(fenceCenters[i],14),fenceLabels[i]);
    TryPlaceTextSign(loc,new Vector2(6,4),"Winter Wonders Silo");
    TryPlaceTextSign(loc,new Vector2(13,4),"Winter Wonders Shipping Bin");
   }
 
-  // Place a persistent vanilla Text Sign on the first available adjacent tile.
+  private static bool IsLegacyShowcaseSign(string? text)
+  {
+   if(string.IsNullOrWhiteSpace(text))return false;
+   return text.StartsWith("Placeable ",StringComparison.Ordinal)
+    ||text=="Winter Wonders Clothing Mannequin"
+    ||text=="Wood Fence Display"||text=="Stone Fence Display"
+    ||text=="Iron Fence Display"||text=="Hardwood Fence Display"
+    ||text=="Winter Wonders Silo"||text=="Winter Wonders Shipping Bin";
+  }
+
   private bool TryPlaceTextSign(GameLocation location,Vector2 itemTile,string text)
+  {
+   return TryPlaceTextSign(location,new Rectangle((int)itemTile.X*64,(int)itemTile.Y*64,64,64),text);
+  }
+
+  // Search around the complete pixel footprint, not just the furniture origin tile.
+  private bool TryPlaceTextSign(GameLocation location,Rectangle itemBounds,string text)
   {
    if(!Context.IsMainPlayer||location==null||string.IsNullOrWhiteSpace(text))return false;
    if(text.Length>60)text=text.Substring(0,60);
-   Vector2[] offsets={
-    new Vector2(1,0),new Vector2(-1,0),new Vector2(0,-1),new Vector2(0,1),
-    new Vector2(1,-1),new Vector2(-1,-1),new Vector2(1,1),new Vector2(-1,1),
-    new Vector2(2,0),new Vector2(-2,0),new Vector2(0,-2),new Vector2(0,2)
-   };
-   foreach(Vector2 offset in offsets)
+   int left=itemBounds.Left/64,right=(itemBounds.Right-1)/64;
+   int top=itemBounds.Top/64,bottom=(itemBounds.Bottom-1)/64;
+   int mapWidth=location.Map.Layers[0].LayerWidth,mapHeight=location.Map.Layers[0].LayerHeight;
+   for(int distance=1;distance<=5;distance++)
    {
-    Vector2 tile=itemTile+offset;
-    if(tile.X<0||tile.Y<0||tile.X>=location.Map.Layers[0].LayerWidth||tile.Y>=location.Map.Layers[0].LayerHeight)continue;
-    if(location.objects.ContainsKey(tile))continue;
-    bool occupiedByFurniture=false;
-    foreach(Furniture existingFurniture in location.furniture)
+    var candidates=new List<Point>();
+    for(int x=left;x<=right;x++)candidates.Add(new Point(x,bottom+distance));
+    for(int y=top;y<=bottom;y++)candidates.Add(new Point(right+distance,y));
+    for(int x=right;x>=left;x--)candidates.Add(new Point(x,top-distance));
+    for(int y=bottom;y>=top;y--)candidates.Add(new Point(left-distance,y));
+    foreach(Point p in candidates)
     {
-     if(existingFurniture.TileLocation==tile){occupiedByFurniture=true;break;}
-    }
-    if(occupiedByFurniture)continue;
-    bool occupiedByBuilding=false;
-    foreach(Building building in location.buildings)
-    {
-     if(building.occupiesTile(tile)){occupiedByBuilding=true;break;}
-    }
-    if(occupiedByBuilding)continue;
-    try
-    {
-     Sign sign=new Sign(tile,"TextSign");
-     sign.signText.Value=text;
-     sign.TileLocation=tile;
-     sign.Location=location;
-     location.objects.Add(tile,sign);
-     return true;
-    }
-    catch(Exception ex)
-    {
-     Monitor.Log("Couldn't place showcase sign for '"+text+"': "+ex.Message,LogLevel.Warn);
-     return false;
+     Vector2 tile=new Vector2(p.X,p.Y);
+     if(p.X<0||p.Y<0||p.X>=mapWidth||p.Y>=mapHeight||location.objects.ContainsKey(tile))continue;
+     Rectangle tileBounds=new Rectangle(p.X*64,p.Y*64,64,64);
+     bool occupied=false;
+     foreach(Furniture furniture in location.furniture)
+      if(furniture.getBoundingBox().Intersects(tileBounds)){occupied=true;break;}
+     if(occupied)continue;
+     foreach(Building building in location.buildings)
+      if(building.occupiesTile(tile)){occupied=true;break;}
+     if(occupied)continue;
+     try
+     {
+      Sign sign=new Sign(tile,"TextSign");
+      sign.signText.Value=text;sign.TileLocation=tile;sign.Location=location;
+      sign.modData[ShowcaseSignKey]="true";
+      location.objects.Add(tile,sign);
+      return true;
+     }
+     catch(Exception ex){Monitor.Log("Couldn't place showcase sign for '"+text+"': "+ex.Message,LogLevel.Warn);return false;}
     }
    }
-   Monitor.Log("No free adjacent tile for showcase sign: "+text+" at "+itemTile,LogLevel.Warn);
+   Monitor.Log("No free adjacent tile for showcase sign: "+text+" at "+itemBounds,LogLevel.Warn);
    return false;
   }
 
   private void AddCraftables(GameLocation loc)
   {
-   string[] ids={"13","HeavyFurnace","163","130","232","256","BigChest","BigStoneChest","248"};
-   for(int i=0;i<ids.Length;i++){Vector2 tile=new Vector2(8+(i%5)*6,22+(i/5)*3);try{SObject item=ItemRegistry.Create<SObject>("(BC)"+ids[i]);item.TileLocation=tile;item.Location=loc;if(!loc.objects.ContainsKey(tile))loc.objects.Add(tile,item);}catch(Exception ex){Monitor.Log("Big craftable (BC)"+ids[i]+" failed: "+ex.Message,LogLevel.Warn);}}
+   // All nine retextured big craftables: Furnace, Heavy Furnace, Cask, five chest
+   // variants, and the Mini-Shipping Bin. Numeric IDs match the source texture builder.
+   string[] ids={"13","HeavyFurnace","163","130","232","256","304","328","248"};
+   for(int i=0;i<ids.Length;i++)
+   {
+    Vector2 tile=new Vector2(8+(i%5)*6,22+(i/5)*4);
+    try
+    {
+     if(loc.objects.ContainsKey(tile))continue;
+     SObject item=ItemRegistry.Create<SObject>("(BC)"+ids[i]);
+     bool placed=item.placementAction(loc,(int)tile.X*64,(int)tile.Y*64,Game1.player);
+     if(!placed){Monitor.Log("Big craftable (BC)"+ids[i]+" placementAction returned false at "+tile,LogLevel.Warn);continue;}
+     if(loc.objects.TryGetValue(tile,out SObject placedItem)){placedItem.Location=loc;placedItem.TileLocation=tile;}
+     else Monitor.Log("Big craftable (BC)"+ids[i]+" placementAction didn't create an object at "+tile,LogLevel.Warn);
+    }
+    catch(Exception ex){Monitor.Log("Big craftable (BC)"+ids[i]+" failed: "+ex,LogLevel.Warn);}
+   }
   }
  }
 }
