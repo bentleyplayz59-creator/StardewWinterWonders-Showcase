@@ -20,7 +20,7 @@ namespace StardewWinterWondersShowcase
   private const string LocationContextId="BentleyPlayz.StardewWinterWondersShowcase.Spring";
   private const string MaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin";
   private const string FemaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin";
-  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v7";
+  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v8";
   private static readonly string[] Decorations={"ChristmasTree","PresentRed","PresentGreen","PresentBlue","PartyCrackers","GoldStar","TallCandyCane","ShortCandyCane","GarlandFence","GarlandFenceSide","FeastTableLong","FestiveRug","ChairLeft","StumpTable","ChairRight","Igloo","IceSerpent","IceSlime","IceCastle","SnowmanTopHat","SnowmanThin","SnowMound","SnowmanGreenHat","FrostedTree","FrostedBush","FrostedBushSmall","SnowySpringRider","SnowSandbox"};
   public override void Entry(IModHelper helper){helper.Events.Content.AssetRequested+=OnAssetRequested;helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;}
   private void OnAssetRequested(object? sender,AssetRequestedEventArgs e)
