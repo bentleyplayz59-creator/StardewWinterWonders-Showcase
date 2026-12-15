@@ -1,1 +1,419 @@
-{"ok":true,"repository":"bentleyplayz59-creator/StardewWinterWonders-Showcase","branch":"main","file_path":"ModEntry.cs","sha":"95dfe2077b99a026c9c98d63c67d7c449a20b411","size_bytes":20952,"encoding":"utf-8","text":"using System;\nusing System.Collections.Generic;\nusing Microsoft.Xna.Framework;\nusing Microsoft.Xna.Framework.Graphics;\nusing StardewModdingAPI;\nusing StardewModdingAPI.Events;\nusing StardewValley;\nusing StardewValley.GameData.Locations;\nusing StardewValley.GameData.LocationContexts;\nusing StardewValley.GameData;\nusing StardewValley.Objects;\nusing xTile;\nusing xTile.Dimensions;\nusing xTile.Layers;\nusing xTile.Tiles;\nusing SObject = StardewValley.Object;\n\nnamespace StardewWinterWondersShowcase\n{\n public sealed class ModEntry : Mod\n {\n  private const string LocationId=\"BentleyPlayz.StardewWinterWondersShowcase_Showcase\";\n  private const string MapAssetName=\"Maps/BentleyPlayz.StardewWinterWondersShowcase_Showcase\";\n  private const string LocationContextId=\"BentleyPlayz.StardewWinterWondersShowcase.Spring\";\n  private const string MaleMannequinId=\"BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin\";\n  private const string FemaleMannequinId=\"BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin\";\n  private const string InitFlag=\"BentleyPlayz.StardewWinterWondersShowcase.Initialized.v8\";\n  private const string SignFlag=\"BentleyPlayz.StardewWinterWondersShowcase.Signs.v1\";\n  private const string EntranceDoorId=\"BentleyPlayz.StardewWinterWondersShowcase_EntranceDoor\";\n  private const string ReturnDoorId=\"BentleyPlayz.StardewWinterWondersShowcase_ReturnDoor\";\n  private const string DoorTextureAsset=\"Mods/BentleyPlayz.StardewWinterWondersShowcase/ShowcaseDoors\";\n  // Data/Furniture entries are '/'-delimited strings, so a texture path containing '/' gets split\n  // and the game ends up loading just \"Mods\". Backslashes survive the split and are normalized by the game.\n  private const string DoorTextureFurnitureField=\"Mods\\\\BentleyPlayz.StardewWinterWondersShowcase\\\\ShowcaseDoors\";\n  private const string DoorGrantFlag=\"BentleyPlayz.StardewWinterWondersShowcase.DoorsGranted\";\n  private const string OriginLocationKey=\"BentleyPlayz.StardewWinterWondersShowcase.OriginLocation\";\n  private const string OriginXKey=\"BentleyPlayz.StardewWinterWondersShowcase.OriginX\";\n  private const string OriginYKey=\"BentleyPlayz.StardewWinterWondersShowcase.OriginY\";\n  // A door only reacts to a tap once it has been standing in the world this many ticks (60 ticks = 1 second).\n  // This stops the tap that PLACES the door from also being read as a tap that USES it.\n  private const int DoorMinAgeTicks=45;\n  // After any warp, ignore door taps for this many ticks so the arrival tap can't bounce you straight back.\n  private const int WarpCooldownTicks=60;\n  private readonly Dictionary<Furniture,int> doorFirstSeen=new Dictionary<Furniture,int>();\n  private int lastWarpTick=-100000;\n  private static readonly string[] Decorations={\"ChristmasTree\",\"PresentRed\",\"PresentGreen\",\"PresentBlue\",\"PartyCrackers\",\"GoldStar\",\"TallCandyCane\",\"ShortCandyCane\",\"GarlandFence\",\"GarlandFenceSide\",\"FeastTableLong\",\"FestiveRug\",\"ChairLeft\",\"StumpTable\",\"ChairRight\",\"Igloo\",\"IceSerpent\",\"IceSlime\",\"IceCastle\",\"SnowmanTopHat\",\"SnowmanThin\",\"SnowMound\",\"SnowmanGreenHat\",\"FrostedTree\",\"FrostedBush\",\"FrostedBushSmall\",\"SnowySpringRider\",\"SnowSandbox\"};\n  public override void Entry(IModHelper helper)\n  {\n   helper.Events.Content.AssetRequested+=OnAssetRequested;\n   helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;\n   helper.Events.GameLoop.UpdateTicked+=OnUpdateTicked;\n   helper.Events.Input.ButtonPressed+=OnButtonPressed;\n  }\n  private void OnAssetRequested(object? sender,AssetRequestedEventArgs e)\n  {\n   if(e.NameWithoutLocale.IsEquivalentTo(MapAssetName))\n   {\n    e.LoadFromModFile<Map>(\"assets/ShowcaseMap.tmx\",AssetLoadPriority.Exclusive);\n    e.Edit(asset=>SmoothGround(asset.AsMap().Data));\n    return;\n   }\n   if(e.NameWithoutLocale.IsEquivalentTo(DoorTextureAsset)){e.LoadFromModFile<Texture2D>(\"assets/ShowcaseDoors.png\",AssetLoadPriority.Exclusive);return;}\n   if(e.NameWithoutLocale.IsEquivalentTo(\"Data/Furniture\")) e.Edit(asset=>{\n    var furniture=asset.AsDictionary<string,string>().Data;\n    furniture[EntranceDoorId]=EntranceDoorId+\"/decor/2 3/2 2/1/0/2/Showcase Entrance Door/0/\"+DoorTextureFurnitureField+\"/true\";\n    furniture[ReturnDoorId]=ReturnDoorId+\"/decor/2 3/2 2/1/0/2/Showcase Return Door/2/\"+DoorTextureFurnitureField+\"/true\";\n   });\n   if(e.NameWithoutLocale.IsEquivalentTo(\"Data/LocationContexts\")) e.Edit(asset=>{\n    var contexts=asset.AsDictionary<string,LocationContextData>().Data;\n    contexts[LocationContextId]=new LocationContextData{SeasonOverride=Season.Spring};\n   });\n   if(e.NameWithoutLocale.IsEquivalentTo(\"Data/Mannequins\")) e.Edit(asset=>{\n    var mannequins=asset.AsDictionary<string,MannequinData>().Data;\n    mannequins[MaleMannequinId]=new MannequinData{DisplayName=\"Showcase Mannequin\",Description=\"A mannequin for displaying the Winter Wonders outfit.\",Texture=\"TileSheets/Mannequins\",FarmerTexture=\"Characters/Farmer/farmer_base\",DisplaysClothingAsMale=true};\n    mannequins[FemaleMannequinId]=new MannequinData{DisplayName=\"Showcase Mannequin\",Description=\"A mannequin for displaying the Winter Wonders outfit.\",Texture=\"TileSheets/Mannequins\",FarmerTexture=\"Characters/Farmer/farmer_base\",DisplaysClothingAsMale=false};\n   });\n   if(e.NameWithoutLocale.IsEquivalentTo(\"Data/Locations\")) e.Edit(asset=>{\n    var data=asset.AsDictionary<string,LocationData>().Data;\n    data[LocationId]=new LocationData{DisplayName=\"Winter Wonders Showcase\",DefaultArrivalTile=new Point(64,15),CreateOnLoad=new CreateLocationData{MapPath=MapAssetName},CanPlantHere=false};\n   });\n  }\n\n  // The map's whole Back layer is one tile from the small \"extra_tiles\" sheet, which is a grass-to-dirt EDGE piece\n  // (grass with an orange corner). Repeated across the map it looks like orange triangles all over the ground.\n  // Swap every one of those for the plain grass tile (index 351) from the main spring outdoors sheet.\n  private void SmoothGround(Map map)\n  {\n   try\n   {\n    Layer? back=map.GetLayer(\"Back\");\n    TileSheet? extra=map.GetTileSheet(\"extra_tiles\");\n    TileSheet? grassSheet=map.GetTileSheet(\"untitled tile sheet\");\n    if(back==null||extra==null||grassSheet==null){Monitor.Log(\"Couldn't smooth the Showcase ground: Back layer or tilesheets not found.\",LogLevel.Warn);return;}\n    int replaced=0;\n    for(int x=0;x<back.LayerWidth;x++)\n    {\n     for(int y=0;y<back.LayerHeight;y++)\n     {\n      Tile? tile=back.Tiles[x,y];\n      if(tile!=null&&tile.TileSheet.Id==extra.Id)\n      {\n       back.Tiles[x,y]=new StaticTile(back,grassSheet,BlendMode.Alpha,351);\n       replaced++;\n      }\n     }\n    }\n    Monitor.Log(\"Smoothed the Showcase ground: replaced \"+replaced+\" tiles with plain grass.\",LogLevel.Debug);\n   }\n   catch(Exception ex){Monitor.Log(\"Couldn't smooth the Showcase ground: \"+ex,LogLevel.Warn);}\n  }\n\n  private void OnSaveLoaded(object? sender,SaveLoadedEventArgs e)\n  {\n   if(!Context.IsMainPlayer)return;\n   GrantDoorItems();\n   GameLocation? loc=Game1.getLocationFromName(LocationId);\n   if(loc==null){Monitor.Log(\"Showcase location was not created; check Data/Locations registration.\",LogLevel.Error);return;}\n   if(loc.modData.ContainsKey(InitFlag))\n   {\n    // Existing saves already have their showcase items. Add the new signs once without rebuilding the display.\n    if(!loc.modData.ContainsKey(SignFlag)){AddItemSigns(loc);loc.modData[SignFlag]=\"true\";}\n    return;\n   }\n   loc.objects.Clear();loc.terrainFeatures.Clear();loc.largeTerrainFeatures.Clear();loc.resourceClumps.Clear();loc.buildings.Clear();loc.furniture.Clear();\n   SpawnEquippedMannequin(loc,new Vector2(38,15),\"(H)BentleyPlayz.StardewWinterWonders_JollyHat\",\"(S)BentleyPlayz.StardewWinterWonders_SantaShirt\",\"(P)BentleyPlayz.StardewWinterWonders_SantaPants\",\"(B)BentleyPlayz.StardewWinterWonders_SantaBoots\",false);\n   SpawnEquippedMannequin(loc,new Vector2(40,15),\"(H)BentleyPlayz.StardewWinterWonders_ElfHat\",\"(S)BentleyPlayz.StardewWinterWonders_ElfShirt\",\"(P)BentleyPlayz.StardewWinterWonders_ElfPants\",\"(B)BentleyPlayz.StardewWinterWonders_ElfBoots\",true);\n   AddFenceCircles(loc);AddDecorations(loc);AddCraftables(loc);AddItemSigns(loc);\n   loc.modData[SignFlag]=\"true\";\n   loc.modData[InitFlag]=\"true\";\n   Monitor.Log(\"Showcase initialized. Warp with: debug warp \"+LocationId+\" 64 15\",LogLevel.Info);\n  }\n\n  private void GrantDoorItems()\n  {\n   if(Game1.player.modData.ContainsKey(DoorGrantFlag))return;\n   try\n   {\n    Game1.player.addItemByMenuIfNecessary(ItemRegistry.Create<Furniture>(\"(F)\"+EntranceDoorId));\n    Game1.player.addItemByMenuIfNecessary(ItemRegistry.Create<Furniture>(\"(F)\"+ReturnDoorId));\n    Game1.player.modData[DoorGrantFlag]=\"true\";\n    Monitor.Log(\"Granted the Showcase Entrance Door and Showcase Return Door.\",LogLevel.Info);\n   }\n   catch(Exception ex){Monitor.Log(\"Couldn't grant Showcase doors: \"+ex,LogLevel.Error);}\n  }\n\n  // Remember the tick on which each placed door was first seen in the current location, so a door that was\n  // JUST placed can't be used by the very tap that placed it.\n  private void OnUpdateTicked(object? sender,UpdateTickedEventArgs e)\n  {\n   if(!Context.IsWorldReady)return;\n   GameLocation? location=Game1.currentLocation;\n   if(location==null)return;\n   int now=(int)Game1.ticks;\n   var seenNow=new Dictionary<Furniture,int>();\n   foreach(Furniture furniture in location.furniture)\n   {\n    string id=furniture.ItemId;\n    if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;\n    seenNow[furniture]=doorFirstSeen.TryGetValue(furniture,out int first)?first:now;\n   }\n   doorFirstSeen.Clear();\n   foreach(var pair in seenNow)doorFirstSeen[pair.Key]=pair.Value;\n  }\n\n  // The door sprite is 2x3 tiles but its bounding box is only the bottom 2x2, so the top sprite row\n  // sits one tile above the furniture's TileLocation. Count that row as part of the door.\n  private static bool InDoorArea(Vector2 tile,Vector2 origin)\n  {\n   return tile.X>=origin.X&&tile.X<origin.X+2&&tile.Y>=origin.Y-1&&tile.Y<origin.Y+2;\n  }\n\n  private void OnButtonPressed(object? sender,ButtonPressedEventArgs e)\n  {\n   if(!Context.IsWorldReady||Game1.eventUp||Game1.activeClickableMenu!=null)return;\n   // Desktop/controller use the action button; on Android a tap arrives as a mouse click (MouseLeft).\n   bool isInteract=e.Button.IsActionButton()||e.Button.IsUseToolButton()||e.Button==SButton.MouseLeft;\n   if(!isInteract)return;\n   int now=(int)Game1.ticks;\n   if(now-lastWarpTick<WarpCooldownTicks)return;\n   GameLocation location=Game1.currentLocation;\n   Vector2 grabTile=Game1.player.GetGrabTile();\n   Vector2 tapTile=e.Cursor.Tile;\n   foreach(Furniture furniture in location.furniture)\n   {\n    string id=furniture.ItemId;\n    if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;\n    Vector2 origin=furniture.TileLocation;\n    bool hit=InDoorArea(grabTile,origin)||InDoorArea(tapTile,origin);\n    if(!hit)continue;\n    // Only a door that has been standing for a moment counts; the tap that placed it does not.\n    bool known=doorFirstSeen.TryGetValue(furniture,out int firstSeen);\n    int age=known?now-firstSeen:0;\n    Monitor.Log(\"Door input: button=\"+e.Button+\" tap=\"+tapTile+\" grab=\"+grabTile+\" doorOrigin=\"+origin+\" age=\"+(known?age.ToString():\"new\")+\" door=\"+(id==EntranceDoorId?\"entrance\":\"return\"),LogLevel.Debug);\n    if(!known||age<DoorMinAgeTicks)continue;\n    Helper.Input.Suppress(e.Button);\n    lastWarpTick=now;\n    if(id==EntranceDoorId)\n    {\n     if(location.Name!=LocationId)\n     {\n      Game1.player.modData[OriginLocationKey]=location.Name;\n      Game1.player.modData[OriginXKey]=((int)Game1.player.Tile.X).ToString();\n      Game1.player.modData[OriginYKey]=((int)Game1.player.Tile.Y).ToString();\n     }\n     Monitor.Log(\"Entering the Showcase.\",LogLevel.Info);\n     Game1.warpFarmer(LocationId,64,15,false);\n    }\n    else\n    {\n     string destination=\"Farm\";int x=64,y=15;\n     if(Game1.player.modData.TryGetValue(OriginLocationKey,out string savedLocation)&&!string.IsNullOrWhiteSpace(savedLocation))destination=savedLocation;\n     if(Game1.player.modData.TryGetValue(OriginXKey,out string savedX))int.TryParse(savedX,out x);\n     if(Game1.player.modData.TryGetValue(OriginYKey,out string savedY))int.TryParse(savedY,out y);\n     Monitor.Log(\"Leaving the Showcase to \"+destination+\" \"+x+\",\"+y+\".\",LogLevel.Info);\n     Game1.warpFarmer(destination,x,y,false);\n    }\n    return;\n   }\n  }\n  private void SpawnEquippedMannequin(GameLocation location,Vector2 tile,string hatId,string shirtId,string pantsId,string bootsId,bool maleVariant)\n  {\n   try\n   {\n    if(location.objects.ContainsKey(tile))return;\n    string mannequinId=maleVariant?MaleMannequinId:FemaleMannequinId;\n    var mannequin=ItemRegistry.Create<Mannequin>(\"(M)\"+mannequinId);\n    mannequin.TileLocation=tile;\n    mannequin.Location=location;\n    mannequin.placementAction(location,(int)tile.X*64,(int)tile.Y*64,Game1.player);\n    if(location.objects.TryGetValue(tile,out SObject placed)&&placed is Mannequin placedMannequin)\n    {\n     placedMannequin.Location=location;\n     placedMannequin.TileLocation=tile;\n     if(!string.IsNullOrEmpty(hatId))placedMannequin.hat.Value=ItemRegistry.Create<Hat>(hatId);\n     if(!string.IsNullOrEmpty(shirtId))placedMannequin.shirt.Value=ItemRegistry.Create<Clothing>(shirtId);\n     if(!string.IsNullOrEmpty(pantsId))placedMannequin.pants.Value=ItemRegistry.Create<Clothing>(pantsId);\n     if(!string.IsNullOrEmpty(bootsId))placedMannequin.boots.Value=ItemRegistry.Create<Boots>(bootsId);\n    }\n    else Monitor.Log(\"Mannequin placement did not create an object at \"+tile,LogLevel.Error);\n   }\n   catch(Exception ex){Monitor.Log(\"Mannequin at \"+tile+\" failed: \"+ex,LogLevel.Error);}\n  }\n  private void AddFenceCircles(GameLocation location)\n  {\n   int[] ids={322,323,324,298},centers={10,29,50,70};string[] names={\"Wood\",\"Stone\",\"Iron\",\"Hardwood\"};\n   for(int i=0;i<ids.Length;i++)\n   {\n    Point center=new Point(centers[i],14);var ring=new HashSet<Point>();\n    Point previous=new Point(center.X+5,center.Y);\n    ring.Add(previous);\n    for(int s=1;s<=24;s++)\n    {\n     double a=Math.PI*2*s/24.0;\n     Point target=new Point(center.X+(int)Math.Round(5*Math.Cos(a)),center.Y+(int)Math.Round(5*Math.Sin(a)));\n     while(previous!=target)\n     {\n      int dx=target.X-previous.X,dy=target.Y-previous.Y;\n      if(dx!=0&&(dy==0||Math.Abs(dx)>=Math.Abs(dy)))previous.X+=Math.Sign(dx);\n      else if(dy!=0)previous.Y+=Math.Sign(dy);\n      ring.Add(previous);\n     }\n    }\n    ring.Remove(new Point(center.X,center.Y+5));\n    foreach(Point p in ring)TryFence(location,new Vector2(p.X,p.Y),ids[i],false);\n    TryFence(location,new Vector2(center.X,center.Y+5),325,true);\n    Monitor.Log(\"Placed \"+names[i]+\" fence ring.\",LogLevel.Trace);\n   }\n  }\n  private void TryFence(GameLocation location,Vector2 tile,int unqualifiedId,bool isGate)\n  {\n   try\n   {\n    if(location.objects.ContainsKey(tile))return;\n    Fence fence=new Fence(tile,unqualifiedId.ToString(),isGate);\n    fence.Location=location;\n    location.objects.Add(tile,fence);\n    fence.Location=location;\n   }\n   catch(Exception ex){Monitor.Log(\"Fence (O)\"+unqualifiedId+\" failed: \"+ex,LogLevel.Warn);}\n  }\n  private void AddDecorations(GameLocation loc)\n  {\n   for(int i=0;i<Decorations.Length;i++){int x=7+(i%7)*10,y=28+(i/7)*9;string id=\"BentleyPlayz.StardewWinterWonders_\"+Decorations[i];try{Furniture f=ItemRegistry.Create<Furniture>(\"(F)\"+id);f.TileLocation=new Vector2(x,y);loc.furniture.Add(f);}catch(Exception ex){Monitor.Log(\"Decoration (F)\"+id+\" failed: \"+ex.Message,LogLevel.Warn);}}\n  }\n  // Add one vanilla Text Sign beside each displayed showcase item. Signs are placed only\n  // after all display objects have spawned, so they cannot block another display item.\n  private void AddItemSigns(GameLocation loc)\n  {\n   if(!Context.IsMainPlayer)return;\n\n   // Furniture decorations: one descriptive sign for every individual decoration.\n   foreach(Furniture furniture in loc.furniture)\n   {\n    string id=furniture.ItemId;\n    if(!id.StartsWith(\"BentleyPlayz.StardewWinterWonders_\",StringComparison.Ordinal))continue;\n    string key=id.Substring(\"BentleyPlayz.StardewWinterWonders_\".Length);\n    string label=key switch\n    {\n     \"ChristmasTree\"=>\"Placeable Winter Tree\",\n     \"PresentRed\"=>\"Placeable Red Present\",\n     \"PresentGreen\"=>\"Placeable Green Present\",\n     \"PresentBlue\"=>\"Placeable Blue Present\",\n     \"PartyCrackers\"=>\"Placeable Party Crackers\",\n     \"GoldStar\"=>\"Placeable Gold Star\",\n     \"TallCandyCane\"=>\"Placeable Tall Candy Cane\",\n     \"ShortCandyCane\"=>\"Placeable Short Candy Cane\",\n     \"GarlandFence\"=>\"Placeable Garland Fence\",\n     \"GarlandFenceSide\"=>\"Placeable Garland Fence Side\",\n     \"FeastTableLong\"=>\"Placeable Feast Table\",\n     \"FestiveRug\"=>\"Placeable Festive Rug\",\n     \"ChairLeft\"=>\"Placeable Festive Chair\",\n     \"StumpTable\"=>\"Placeable Stump Table\",\n     \"ChairRight\"=>\"Placeable Festive Chair\",\n     \"Igloo\"=>\"Placeable Igloo\",\n     \"IceSerpent\"=>\"Placeable Ice Serpent\",\n     \"IceSlime\"=>\"Placeable Ice Slime\",\n     \"IceCastle\"=>\"Placeable Ice Castle\",\n     \"SnowmanTopHat\"=>\"Placeable Top Hat Snowman\",\n     \"SnowmanThin\"=>\"Placeable Snowman\",\n     \"SnowMound\"=>\"Placeable Snow Mound\",\n     \"SnowmanGreenHat\"=>\"Placeable Green Hat Snowman\",\n     \"FrostedTree\"=>\"Placeable Frosted Tree\",\n     \"FrostedBush\"=>\"Placeable Frosted Bush\",\n     \"FrostedBushSmall\"=>\"Placeable Small Frosted Bush\",\n     \"SnowySpringRider\"=>\"Placeable Snowy Spring Rider\",\n     \"SnowSandbox\"=>\"Placeable Snow Sandbox\",\n     _=>\"Placeable Winter Wonders Decoration\"\n    };\n    TryPlaceTextSign(loc,furniture.TileLocation,label);\n   }\n\n   // Big craftables and mannequins each receive their own label.\n   foreach(var pair in new List<KeyValuePair<Vector2,SObject>>(loc.objects.Pairs))\n   {\n    SObject item=pair.Value;\n    if(item is Sign)continue;\n    if(item is Fence)continue; // The four fence displays are labelled once each below.\n    string label;\n    if(item is Mannequin)\n      label=\"Winter Wonders Clothing Mannequin\";\n    else\n    {\n      string id=item.QualifiedItemId;\n      label=id switch\n      {\n       \"(BC)13\"=>\"Placeable Winter Wonders Craftable\",\n       \"(BC)HeavyFurnace\"=>\"Placeable Heavy Furnace\",\n       \"(BC)163\"=>\"Placeable Winter Wonders Craftable\",\n       \"(BC)130\"=>\"Placeable Winter Wonders Craftable\",\n       \"(BC)232\"=>\"Placeable Winter Wonders Craftable\",\n       \"(BC)256\"=>\"Placeable Winter Wonders Craftable\",\n       \"(BC)BigChest\"=>\"Placeable Big Chest\",\n       \"(BC)BigStoneChest\"=>\"Placeable Big Stone Chest\",\n       \"(BC)248\"=>\"Placeable Winter Wonders Craftable\",\n       _=>string.Empty\n      };\n    }\n    if(!string.IsNullOrEmpty(label))TryPlaceTextSign(loc,pair.Key,label);\n   }\n\n   // One sign per fence-ring display, rather than a sign on every fence tile.\n   string[] fenceLabels={\"Wood Fence Display\",\"Stone Fence Display\",\"Iron Fence Display\",\"Hardwood Fence Display\"};\n   int[] fenceCenters={10,29,50,70};\n   for(int i=0;i<fenceCenters.Length;i++)\n    TryPlaceTextSign(loc,new Vector2(fenceCenters[i],14),fenceLabels[i]);\n  }\n\n  // Place a persistent vanilla Text Sign on the first available adjacent tile.\n  private bool TryPlaceTextSign(GameLocation location,Vector2 itemTile,string text)\n  {\n   if(!Context.IsMainPlayer||location==null||string.IsNullOrWhiteSpace(text))return false;\n   if(text.Length>60)text=text.Substring(0,60);\n   Vector2[] offsets={\n    new Vector2(1,0),new Vector2(-1,0),new Vector2(0,-1),new Vector2(0,1),\n    new Vector2(1,-1),new Vector2(-1,-1),new Vector2(1,1),new Vector2(-1,1),\n    new Vector2(2,0),new Vector2(-2,0),new Vector2(0,-2),new Vector2(0,2)\n   };\n   foreach(Vector2 offset in offsets)\n   {\n    Vector2 tile=itemTile+offset;\n    if(tile.X<0||tile.Y<0||tile.X>=location.Map.Layers[0].LayerWidth||tile.Y>=location.Map.Layers[0].LayerHeight)continue;\n    if(location.objects.ContainsKey(tile))continue;\n    bool occupiedByFurniture=false;\n    foreach(Furniture existingFurniture in location.furniture)\n    {\n     if(existingFurniture.TileLocation==tile){occupiedByFurniture=true;break;}\n    }\n    if(occupiedByFurniture)continue;\n    try\n    {\n     SObject signItem=ItemRegistry.Create<SObject>(\"(BC)TextSign\");\n     if(signItem is not Sign sign)\n     {\n      Monitor.Log(\"Text Sign item did not create a vanilla Sign object.\",LogLevel.Warn);\n      return false;\n     }\n     sign.signText.Value=text;\n     sign.TileLocation=tile;\n     sign.Location=location;\n     location.objects.Add(tile,sign);\n     return true;\n    }\n    catch(Exception ex)\n    {\n     Monitor.Log(\"Couldn't place showcase sign for '\"+text+\"': \"+ex.Message,LogLevel.Warn);\n     return false;\n    }\n   }\n   Monitor.Log(\"No free adjacent tile for showcase sign: \"+text+\" at \"+itemTile,LogLevel.Warn);\n   return false;\n  }\n\n  private void AddCraftables(GameLocation loc)\n  {\n   string[] ids={\"13\",\"HeavyFurnace\",\"163\",\"130\",\"232\",\"256\",\"BigChest\",\"BigStoneChest\",\"248\"};\n   for(int i=0;i<ids.Length;i++){Vector2 tile=new Vector2(8+(i%5)*6,22+(i/5)*3);try{SObject item=ItemRegistry.Create<SObject>(\"(BC)\"+ids[i]);item.TileLocation=tile;if(!loc.objects.ContainsKey(tile))loc.objects.Add(tile,item);}catch(Exception ex){Monitor.Log(\"Big craftable (BC)\"+ids[i]+\" failed: \"+ex.Message,LogLevel.Warn);}}\n  }\n }\n}","file_url":"https://github.com/bentleyplayz59-creator/StardewWinterWonders-Showcase/blob/main/ModEntry.cs","download_url":"https://raw.githubusercontent.com/bentleyplayz59-creator/StardewWinterWonders-Showcase/main/ModEntry.cs"}
+using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using StardewModdingAPI;
+using StardewModdingAPI.Events;
+using StardewValley;
+using StardewValley.GameData.Locations;
+using StardewValley.GameData.LocationContexts;
+using StardewValley.GameData;
+using StardewValley.Objects;
+using xTile;
+using xTile.Dimensions;
+using xTile.Layers;
+using xTile.Tiles;
+using SObject = StardewValley.Object;
+
+namespace StardewWinterWondersShowcase
+{
+ public sealed class ModEntry : Mod
+ {
+  private const string LocationId="BentleyPlayz.StardewWinterWondersShowcase_Showcase";
+  private const string MapAssetName="Maps/BentleyPlayz.StardewWinterWondersShowcase_Showcase";
+  private const string LocationContextId="BentleyPlayz.StardewWinterWondersShowcase.Spring";
+  private const string MaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin";
+  private const string FemaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin";
+  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v8";
+  private const string SignFlag="BentleyPlayz.StardewWinterWondersShowcase.Signs.v1";
+  private const string EntranceDoorId="BentleyPlayz.StardewWinterWondersShowcase_EntranceDoor";
+  private const string ReturnDoorId="BentleyPlayz.StardewWinterWondersShowcase_ReturnDoor";
+  private const string DoorTextureAsset="Mods/BentleyPlayz.StardewWinterWondersShowcase/ShowcaseDoors";
+  // Data/Furniture entries are '/'-delimited strings, so a texture path containing '/' gets split
+  // and the game ends up loading just "Mods". Backslashes survive the split and are normalized by the game.
+  private const string DoorTextureFurnitureField="Mods\\BentleyPlayz.StardewWinterWondersShowcase\\ShowcaseDoors";
+  private const string DoorGrantFlag="BentleyPlayz.StardewWinterWondersShowcase.DoorsGranted";
+  private const string OriginLocationKey="BentleyPlayz.StardewWinterWondersShowcase.OriginLocation";
+  private const string OriginXKey="BentleyPlayz.StardewWinterWondersShowcase.OriginX";
+  private const string OriginYKey="BentleyPlayz.StardewWinterWondersShowcase.OriginY";
+  // A door only reacts to a tap once it has been standing in the world this many ticks (60 ticks = 1 second).
+  // This stops the tap that PLACES the door from also being read as a tap that USES it.
+  private const int DoorMinAgeTicks=45;
+  // After any warp, ignore door taps for this many ticks so the arrival tap can't bounce you straight back.
+  private const int WarpCooldownTicks=60;
+  private readonly Dictionary<Furniture,int> doorFirstSeen=new Dictionary<Furniture,int>();
+  private int lastWarpTick=-100000;
+  private static readonly string[] Decorations={"ChristmasTree","PresentRed","PresentGreen","PresentBlue","PartyCrackers","GoldStar","TallCandyCane","ShortCandyCane","GarlandFence","GarlandFenceSide","FeastTableLong","FestiveRug","ChairLeft","StumpTable","ChairRight","Igloo","IceSerpent","IceSlime","IceCastle","SnowmanTopHat","SnowmanThin","SnowMound","SnowmanGreenHat","FrostedTree","FrostedBush","FrostedBushSmall","SnowySpringRider","SnowSandbox"};
+  public override void Entry(IModHelper helper)
+  {
+   helper.Events.Content.AssetRequested+=OnAssetRequested;
+   helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;
+   helper.Events.GameLoop.UpdateTicked+=OnUpdateTicked;
+   helper.Events.Input.ButtonPressed+=OnButtonPressed;
+  }
+  private void OnAssetRequested(object? sender,AssetRequestedEventArgs e)
+  {
+   if(e.NameWithoutLocale.IsEquivalentTo(MapAssetName))
+   {
+    e.LoadFromModFile<Map>("assets/ShowcaseMap.tmx",AssetLoadPriority.Exclusive);
+    e.Edit(asset=>SmoothGround(asset.AsMap().Data));
+    return;
+   }
+   if(e.NameWithoutLocale.IsEquivalentTo(DoorTextureAsset)){e.LoadFromModFile<Texture2D>("assets/ShowcaseDoors.png",AssetLoadPriority.Exclusive);return;}
+   if(e.NameWithoutLocale.IsEquivalentTo("Data/Furniture")) e.Edit(asset=>{
+    var furniture=asset.AsDictionary<string,string>().Data;
+    furniture[EntranceDoorId]=EntranceDoorId+"/decor/2 3/2 2/1/0/2/Showcase Entrance Door/0/"+DoorTextureFurnitureField+"/true";
+    furniture[ReturnDoorId]=ReturnDoorId+"/decor/2 3/2 2/1/0/2/Showcase Return Door/2/"+DoorTextureFurnitureField+"/true";
+   });
+   if(e.NameWithoutLocale.IsEquivalentTo("Data/LocationContexts")) e.Edit(asset=>{
+    var contexts=asset.AsDictionary<string,LocationContextData>().Data;
+    contexts[LocationContextId]=new LocationContextData{SeasonOverride=Season.Spring};
+   });
+   if(e.NameWithoutLocale.IsEquivalentTo("Data/Mannequins")) e.Edit(asset=>{
+    var mannequins=asset.AsDictionary<string,MannequinData>().Data;
+    mannequins[MaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=true};
+    mannequins[FemaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=false};
+   });
+   if(e.NameWithoutLocale.IsEquivalentTo("Data/Locations")) e.Edit(asset=>{
+    var data=asset.AsDictionary<string,LocationData>().Data;
+    data[LocationId]=new LocationData{DisplayName="Winter Wonders Showcase",DefaultArrivalTile=new Point(64,15),CreateOnLoad=new CreateLocationData{MapPath=MapAssetName},CanPlantHere=false};
+   });
+  }
+
+  // The map's whole Back layer is one tile from the small "extra_tiles" sheet, which is a grass-to-dirt EDGE piece
+  // (grass with an orange corner). Repeated across the map it looks like orange triangles all over the ground.
+  // Swap every one of those for the plain grass tile (index 351) from the main spring outdoors sheet.
+  private void SmoothGround(Map map)
+  {
+   try
+   {
+    Layer? back=map.GetLayer("Back");
+    TileSheet? extra=map.GetTileSheet("extra_tiles");
+    TileSheet? grassSheet=map.GetTileSheet("untitled tile sheet");
+    if(back==null||extra==null||grassSheet==null){Monitor.Log("Couldn't smooth the Showcase ground: Back layer or tilesheets not found.",LogLevel.Warn);return;}
+    int replaced=0;
+    for(int x=0;x<back.LayerWidth;x++)
+    {
+     for(int y=0;y<back.LayerHeight;y++)
+     {
+      Tile? tile=back.Tiles[x,y];
+      if(tile!=null&&tile.TileSheet.Id==extra.Id)
+      {
+       back.Tiles[x,y]=new StaticTile(back,grassSheet,BlendMode.Alpha,351);
+       replaced++;
+      }
+     }
+    }
+    Monitor.Log("Smoothed the Showcase ground: replaced "+replaced+" tiles with plain grass.",LogLevel.Debug);
+   }
+   catch(Exception ex){Monitor.Log("Couldn't smooth the Showcase ground: "+ex,LogLevel.Warn);}
+  }
+
+  private void OnSaveLoaded(object? sender,SaveLoadedEventArgs e)
+  {
+   if(!Context.IsMainPlayer)return;
+   GrantDoorItems();
+   GameLocation? loc=Game1.getLocationFromName(LocationId);
+   if(loc==null){Monitor.Log("Showcase location was not created; check Data/Locations registration.",LogLevel.Error);return;}
+   if(loc.modData.ContainsKey(InitFlag))
+   {
+    // Existing saves already have their showcase items. Add the new signs once without rebuilding the display.
+    if(!loc.modData.ContainsKey(SignFlag)){AddItemSigns(loc);loc.modData[SignFlag]="true";}
+    return;
+   }
+   loc.objects.Clear();loc.terrainFeatures.Clear();loc.largeTerrainFeatures.Clear();loc.resourceClumps.Clear();loc.buildings.Clear();loc.furniture.Clear();
+   SpawnEquippedMannequin(loc,new Vector2(38,15),"(H)BentleyPlayz.StardewWinterWonders_JollyHat","(S)BentleyPlayz.StardewWinterWonders_SantaShirt","(P)BentleyPlayz.StardewWinterWonders_SantaPants","(B)BentleyPlayz.StardewWinterWonders_SantaBoots",false);
+   SpawnEquippedMannequin(loc,new Vector2(40,15),"(H)BentleyPlayz.StardewWinterWonders_ElfHat","(S)BentleyPlayz.StardewWinterWonders_ElfShirt","(P)BentleyPlayz.StardewWinterWonders_ElfPants","(B)BentleyPlayz.StardewWinterWonders_ElfBoots",true);
+   AddFenceCircles(loc);AddDecorations(loc);AddCraftables(loc);AddItemSigns(loc);
+   loc.modData[SignFlag]="true";
+   loc.modData[InitFlag]="true";
+   Monitor.Log("Showcase initialized. Warp with: debug warp "+LocationId+" 64 15",LogLevel.Info);
+  }
+
+  private void GrantDoorItems()
+  {
+   if(Game1.player.modData.ContainsKey(DoorGrantFlag))return;
+   try
+   {
+    Game1.player.addItemByMenuIfNecessary(ItemRegistry.Create<Furniture>("(F)"+EntranceDoorId));
+    Game1.player.addItemByMenuIfNecessary(ItemRegistry.Create<Furniture>("(F)"+ReturnDoorId));
+    Game1.player.modData[DoorGrantFlag]="true";
+    Monitor.Log("Granted the Showcase Entrance Door and Showcase Return Door.",LogLevel.Info);
+   }
+   catch(Exception ex){Monitor.Log("Couldn't grant Showcase doors: "+ex,LogLevel.Error);}
+  }
+
+  // Remember the tick on which each placed door was first seen in the current location, so a door that was
+  // JUST placed can't be used by the very tap that placed it.
+  private void OnUpdateTicked(object? sender,UpdateTickedEventArgs e)
+  {
+   if(!Context.IsWorldReady)return;
+   GameLocation? location=Game1.currentLocation;
+   if(location==null)return;
+   int now=(int)Game1.ticks;
+   var seenNow=new Dictionary<Furniture,int>();
+   foreach(Furniture furniture in location.furniture)
+   {
+    string id=furniture.ItemId;
+    if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;
+    seenNow[furniture]=doorFirstSeen.TryGetValue(furniture,out int first)?first:now;
+   }
+   doorFirstSeen.Clear();
+   foreach(var pair in seenNow)doorFirstSeen[pair.Key]=pair.Value;
+  }
+
+  // The door sprite is 2x3 tiles but its bounding box is only the bottom 2x2, so the top sprite row
+  // sits one tile above the furniture's TileLocation. Count that row as part of the door.
+  private static bool InDoorArea(Vector2 tile,Vector2 origin)
+  {
+   return tile.X>=origin.X&&tile.X<origin.X+2&&tile.Y>=origin.Y-1&&tile.Y<origin.Y+2;
+  }
+
+  private void OnButtonPressed(object? sender,ButtonPressedEventArgs e)
+  {
+   if(!Context.IsWorldReady||Game1.eventUp||Game1.activeClickableMenu!=null)return;
+   // Desktop/controller use the action button; on Android a tap arrives as a mouse click (MouseLeft).
+   bool isInteract=e.Button.IsActionButton()||e.Button.IsUseToolButton()||e.Button==SButton.MouseLeft;
+   if(!isInteract)return;
+   int now=(int)Game1.ticks;
+   if(now-lastWarpTick<WarpCooldownTicks)return;
+   GameLocation location=Game1.currentLocation;
+   Vector2 grabTile=Game1.player.GetGrabTile();
+   Vector2 tapTile=e.Cursor.Tile;
+   foreach(Furniture furniture in location.furniture)
+   {
+    string id=furniture.ItemId;
+    if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;
+    Vector2 origin=furniture.TileLocation;
+    bool hit=InDoorArea(grabTile,origin)||InDoorArea(tapTile,origin);
+    if(!hit)continue;
+    // Only a door that has been standing for a moment counts; the tap that placed it does not.
+    bool known=doorFirstSeen.TryGetValue(furniture,out int firstSeen);
+    int age=known?now-firstSeen:0;
+    Monitor.Log("Door input: button="+e.Button+" tap="+tapTile+" grab="+grabTile+" doorOrigin="+origin+" age="+(known?age.ToString():"new")+" door="+(id==EntranceDoorId?"entrance":"return"),LogLevel.Debug);
+    if(!known||age<DoorMinAgeTicks)continue;
+    Helper.Input.Suppress(e.Button);
+    lastWarpTick=now;
+    if(id==EntranceDoorId)
+    {
+     if(location.Name!=LocationId)
+     {
+      Game1.player.modData[OriginLocationKey]=location.Name;
+      Game1.player.modData[OriginXKey]=((int)Game1.player.Tile.X).ToString();
+      Game1.player.modData[OriginYKey]=((int)Game1.player.Tile.Y).ToString();
+     }
+     Monitor.Log("Entering the Showcase.",LogLevel.Info);
+     Game1.warpFarmer(LocationId,64,15,false);
+    }
+    else
+    {
+     string destination="Farm";int x=64,y=15;
+     if(Game1.player.modData.TryGetValue(OriginLocationKey,out string savedLocation)&&!string.IsNullOrWhiteSpace(savedLocation))destination=savedLocation;
+     if(Game1.player.modData.TryGetValue(OriginXKey,out string savedX))int.TryParse(savedX,out x);
+     if(Game1.player.modData.TryGetValue(OriginYKey,out string savedY))int.TryParse(savedY,out y);
+     Monitor.Log("Leaving the Showcase to "+destination+" "+x+","+y+".",LogLevel.Info);
+     Game1.warpFarmer(destination,x,y,false);
+    }
+    return;
+   }
+  }
+  private void SpawnEquippedMannequin(GameLocation location,Vector2 tile,string hatId,string shirtId,string pantsId,string bootsId,bool maleVariant)
+  {
+   try
+   {
+    if(location.objects.ContainsKey(tile))return;
+    string mannequinId=maleVariant?MaleMannequinId:FemaleMannequinId;
+    var mannequin=ItemRegistry.Create<Mannequin>("(M)"+mannequinId);
+    mannequin.TileLocation=tile;
+    mannequin.Location=location;
+    mannequin.placementAction(location,(int)tile.X*64,(int)tile.Y*64,Game1.player);
+    if(location.objects.TryGetValue(tile,out SObject placed)&&placed is Mannequin placedMannequin)
+    {
+     placedMannequin.Location=location;
+     placedMannequin.TileLocation=tile;
+     if(!string.IsNullOrEmpty(hatId))placedMannequin.hat.Value=ItemRegistry.Create<Hat>(hatId);
+     if(!string.IsNullOrEmpty(shirtId))placedMannequin.shirt.Value=ItemRegistry.Create<Clothing>(shirtId);
+     if(!string.IsNullOrEmpty(pantsId))placedMannequin.pants.Value=ItemRegistry.Create<Clothing>(pantsId);
+     if(!string.IsNullOrEmpty(bootsId))placedMannequin.boots.Value=ItemRegistry.Create<Boots>(bootsId);
+    }
+    else Monitor.Log("Mannequin placement did not create an object at "+tile,LogLevel.Error);
+   }
+   catch(Exception ex){Monitor.Log("Mannequin at "+tile+" failed: "+ex,LogLevel.Error);}
+  }
+  private void AddFenceCircles(GameLocation location)
+  {
+   int[] ids={322,323,324,298},centers={10,29,50,70};string[] names={"Wood","Stone","Iron","Hardwood"};
+   for(int i=0;i<ids.Length;i++)
+   {
+    Point center=new Point(centers[i],14);var ring=new HashSet<Point>();
+    Point previous=new Point(center.X+5,center.Y);
+    ring.Add(previous);
+    for(int s=1;s<=24;s++)
+    {
+     double a=Math.PI*2*s/24.0;
+     Point target=new Point(center.X+(int)Math.Round(5*Math.Cos(a)),center.Y+(int)Math.Round(5*Math.Sin(a)));
+     while(previous!=target)
+     {
+      int dx=target.X-previous.X,dy=target.Y-previous.Y;
+      if(dx!=0&&(dy==0||Math.Abs(dx)>=Math.Abs(dy)))previous.X+=Math.Sign(dx);
+      else if(dy!=0)previous.Y+=Math.Sign(dy);
+      ring.Add(previous);
+     }
+    }
+    ring.Remove(new Point(center.X,center.Y+5));
+    foreach(Point p in ring)TryFence(location,new Vector2(p.X,p.Y),ids[i],false);
+    TryFence(location,new Vector2(center.X,center.Y+5),325,true);
+    Monitor.Log("Placed "+names[i]+" fence ring.",LogLevel.Trace);
+   }
+  }
+  private void TryFence(GameLocation location,Vector2 tile,int unqualifiedId,bool isGate)
+  {
+   try
+   {
+    if(location.objects.ContainsKey(tile))return;
+    Fence fence=new Fence(tile,unqualifiedId.ToString(),isGate);
+    fence.Location=location;
+    location.objects.Add(tile,fence);
+    fence.Location=location;
+   }
+   catch(Exception ex){Monitor.Log("Fence (O)"+unqualifiedId+" failed: "+ex,LogLevel.Warn);}
+  }
+  private void AddDecorations(GameLocation loc)
+  {
+   for(int i=0;i<Decorations.Length;i++){int x=7+(i%7)*10,y=28+(i/7)*9;string id="BentleyPlayz.StardewWinterWonders_"+Decorations[i];try{Furniture f=ItemRegistry.Create<Furniture>("(F)"+id);f.TileLocation=new Vector2(x,y);loc.furniture.Add(f);}catch(Exception ex){Monitor.Log("Decoration (F)"+id+" failed: "+ex.Message,LogLevel.Warn);}}
+  }
+  // Add one vanilla Text Sign beside each displayed showcase item. Signs are placed only
+  // after all display objects have spawned, so they cannot block another display item.
+  private void AddItemSigns(GameLocation loc)
+  {
+   if(!Context.IsMainPlayer)return;
+
+   // Furniture decorations: one descriptive sign for every individual decoration.
+   foreach(Furniture furniture in loc.furniture)
+   {
+    string id=furniture.ItemId;
+    if(!id.StartsWith("BentleyPlayz.StardewWinterWonders_",StringComparison.Ordinal))continue;
+    string key=id.Substring("BentleyPlayz.StardewWinterWonders_".Length);
+    string label=key switch
+    {
+     "ChristmasTree"=>"Placeable Winter Tree",
+     "PresentRed"=>"Placeable Red Present",
+     "PresentGreen"=>"Placeable Green Present",
+     "PresentBlue"=>"Placeable Blue Present",
+     "PartyCrackers"=>"Placeable Party Crackers",
+     "GoldStar"=>"Placeable Gold Star",
+     "TallCandyCane"=>"Placeable Tall Candy Cane",
+     "ShortCandyCane"=>"Placeable Short Candy Cane",
+     "GarlandFence"=>"Placeable Garland Fence",
+     "GarlandFenceSide"=>"Placeable Garland Fence Side",
+     "FeastTableLong"=>"Placeable Feast Table",
+     "FestiveRug"=>"Placeable Festive Rug",
+     "ChairLeft"=>"Placeable Festive Chair",
+     "StumpTable"=>"Placeable Stump Table",
+     "ChairRight"=>"Placeable Festive Chair",
+     "Igloo"=>"Placeable Igloo",
+     "IceSerpent"=>"Placeable Ice Serpent",
+     "IceSlime"=>"Placeable Ice Slime",
+     "IceCastle"=>"Placeable Ice Castle",
+     "SnowmanTopHat"=>"Placeable Top Hat Snowman",
+     "SnowmanThin"=>"Placeable Snowman",
+     "SnowMound"=>"Placeable Snow Mound",
+     "SnowmanGreenHat"=>"Placeable Green Hat Snowman",
+     "FrostedTree"=>"Placeable Frosted Tree",
+     "FrostedBush"=>"Placeable Frosted Bush",
+     "FrostedBushSmall"=>"Placeable Small Frosted Bush",
+     "SnowySpringRider"=>"Placeable Snowy Spring Rider",
+     "SnowSandbox"=>"Placeable Snow Sandbox",
+     _=>"Placeable Winter Wonders Decoration"
+    };
+    TryPlaceTextSign(loc,furniture.TileLocation,label);
+   }
+
+   // Big craftables and mannequins each receive their own label.
+   foreach(var pair in new List<KeyValuePair<Vector2,SObject>>(loc.objects.Pairs))
+   {
+    SObject item=pair.Value;
+    if(item is Sign)continue;
+    if(item is Fence)continue; // The four fence displays are labelled once each below.
+    string label;
+    if(item is Mannequin)
+      label="Winter Wonders Clothing Mannequin";
+    else
+    {
+      string id=item.QualifiedItemId;
+      label=id switch
+      {
+       "(BC)13"=>"Placeable Winter Wonders Craftable",
+       "(BC)HeavyFurnace"=>"Placeable Heavy Furnace",
+       "(BC)163"=>"Placeable Winter Wonders Craftable",
+       "(BC)130"=>"Placeable Winter Wonders Craftable",
+       "(BC)232"=>"Placeable Winter Wonders Craftable",
+       "(BC)256"=>"Placeable Winter Wonders Craftable",
+       "(BC)BigChest"=>"Placeable Big Chest",
+       "(BC)BigStoneChest"=>"Placeable Big Stone Chest",
+       "(BC)248"=>"Placeable Winter Wonders Craftable",
+       _=>string.Empty
+      };
+    }
+    if(!string.IsNullOrEmpty(label))TryPlaceTextSign(loc,pair.Key,label);
+   }
+
+   // One sign per fence-ring display, rather than a sign on every fence tile.
+   string[] fenceLabels={"Wood Fence Display","Stone Fence Display","Iron Fence Display","Hardwood Fence Display"};
+   int[] fenceCenters={10,29,50,70};
+   for(int i=0;i<fenceCenters.Length;i++)
+    TryPlaceTextSign(loc,new Vector2(fenceCenters[i],14),fenceLabels[i]);
+  }
+
+  // Place a persistent vanilla Text Sign on the first available adjacent tile.
+  private bool TryPlaceTextSign(GameLocation location,Vector2 itemTile,string text)
+  {
+   if(!Context.IsMainPlayer||location==null||string.IsNullOrWhiteSpace(text))return false;
+   if(text.Length>60)text=text.Substring(0,60);
+   Vector2[] offsets={
+    new Vector2(1,0),new Vector2(-1,0),new Vector2(0,-1),new Vector2(0,1),
+    new Vector2(1,-1),new Vector2(-1,-1),new Vector2(1,1),new Vector2(-1,1),
+    new Vector2(2,0),new Vector2(-2,0),new Vector2(0,-2),new Vector2(0,2)
+   };
+   foreach(Vector2 offset in offsets)
+   {
+    Vector2 tile=itemTile+offset;
+    if(tile.X<0||tile.Y<0||tile.X>=location.Map.Layers[0].LayerWidth||tile.Y>=location.Map.Layers[0].LayerHeight)continue;
+    if(location.objects.ContainsKey(tile))continue;
+    bool occupiedByFurniture=false;
+    foreach(Furniture existingFurniture in location.furniture)
+    {
+     if(existingFurniture.TileLocation==tile){occupiedByFurniture=true;break;}
+    }
+    if(occupiedByFurniture)continue;
+    try
+    {
+     SObject signItem=ItemRegistry.Create<SObject>("(BC)TextSign");
+     if(signItem is not Sign sign)
+     {
+      Monitor.Log("Text Sign item did not create a vanilla Sign object.",LogLevel.Warn);
+      return false;
+     }
+     sign.signText.Value=text;
+     sign.TileLocation=tile;
+     sign.Location=location;
+     location.objects.Add(tile,sign);
+     return true;
+    }
+    catch(Exception ex)
+    {
+     Monitor.Log("Couldn't place showcase sign for '"+text+"': "+ex.Message,LogLevel.Warn);
+     return false;
+    }
+   }
+   Monitor.Log("No free adjacent tile for showcase sign: "+text+" at "+itemTile,LogLevel.Warn);
+   return false;
+  }
+
+  private void AddCraftables(GameLocation loc)
+  {
+   string[] ids={"13","HeavyFurnace","163","130","232","256","BigChest","BigStoneChest","248"};
+   for(int i=0;i<ids.Length;i++){Vector2 tile=new Vector2(8+(i%5)*6,22+(i/5)*3);try{SObject item=ItemRegistry.Create<SObject>("(BC)"+ids[i]);item.TileLocation=tile;if(!loc.objects.ContainsKey(tile))loc.objects.Add(tile,item);}catch(Exception ex){Monitor.Log("Big craftable (BC)"+ids[i]+" failed: "+ex.Message,LogLevel.Warn);}}
+  }
+ }
+}
