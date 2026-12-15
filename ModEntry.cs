@@ -20,7 +20,7 @@ namespace StardewWinterWondersShowcase
   private const string LocationContextId="BentleyPlayz.StardewWinterWondersShowcase.Spring";
   private const string MaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin";
   private const string FemaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin";
-  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v6";
+  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v7";
   private static readonly string[] Decorations={"ChristmasTree","PresentRed","PresentGreen","PresentBlue","PartyCrackers","GoldStar","TallCandyCane","ShortCandyCane","GarlandFence","GarlandFenceSide","FeastTableLong","FestiveRug","ChairLeft","StumpTable","ChairRight","Igloo","IceSerpent","IceSlime","IceCastle","SnowmanTopHat","SnowmanThin","SnowMound","SnowmanGreenHat","FrostedTree","FrostedBush","FrostedBushSmall","SnowySpringRider","SnowSandbox"};
   public override void Entry(IModHelper helper){helper.Events.Content.AssetRequested+=OnAssetRequested;helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;}
   private void OnAssetRequested(object? sender,AssetRequestedEventArgs e)
@@ -82,7 +82,20 @@ namespace StardewWinterWondersShowcase
    for(int i=0;i<ids.Length;i++)
    {
     Point center=new Point(centers[i],14);var ring=new HashSet<Point>();
-    for(int s=0;s<24;s++){double a=Math.PI*2*s/24.0;ring.Add(new Point(center.X+(int)Math.Round(5*Math.Cos(a)),center.Y+(int)Math.Round(5*Math.Sin(a))));}
+    Point previous=new Point(center.X+5,center.Y);
+    ring.Add(previous);
+    for(int s=1;s<=24;s++)
+    {
+     double a=Math.PI*2*s/24.0;
+     Point target=new Point(center.X+(int)Math.Round(5*Math.Cos(a)),center.Y+(int)Math.Round(5*Math.Sin(a)));
+     while(previous!=target)
+     {
+      int dx=target.X-previous.X,dy=target.Y-previous.Y;
+      if(dx!=0&&(dy==0||Math.Abs(dx)>=Math.Abs(dy)))previous.X+=Math.Sign(dx);
+      else if(dy!=0)previous.Y+=Math.Sign(dy);
+      ring.Add(previous);
+     }
+    }
     ring.Remove(new Point(center.X,center.Y+5));
     foreach(Point p in ring)TryFence(location,new Vector2(p.X,p.Y),ids[i],false);
     TryFence(location,new Vector2(center.X,center.Y+5),325,true);
