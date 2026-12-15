@@ -56,7 +56,7 @@ jobs:
           check = Image.open(output).convert("RGBA")
           assert check.size == (64, 32), check.size
           # A 2x2 furniture sprite has two horizontal slots in this 4x2-tile atlas.
-          # SpriteIndex 0 resolves to x=0; SpriteIndex 1 resolves to x=32.
+          # SpriteIndex 0 resolves to x=0; SpriteIndex 2 resolves to x=32 (the sprite is 2 tiles wide).
           assert check.crop((0, 0, 32, 32)).tobytes() == entrance.tobytes()
           assert check.crop((32, 0, 64, 32)).tobytes() == return_door.tobytes()
           print(f"Created and pixel-verified {output}: first and fourth door cells.")
