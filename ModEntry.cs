@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using StardewModdingAPI.Utilities;
 using StardewValley;
 using StardewValley.GameData.Locations;
 using StardewValley.GameData.LocationContexts;
@@ -89,17 +90,31 @@ namespace StardewWinterWondersShowcase
    }
    catch(Exception ex){Monitor.Log("Couldn't grant Showcase doors: "+ex,LogLevel.Error);}
   }
+
+  // The door sprite is 2x3 tiles but its bounding box is only the bottom 2x2, so the top sprite row
+  // sits one tile above the furniture's TileLocation. Count that row as part of the door.
+  private static bool InDoorArea(Vector2 tile,Vector2 origin)
+  {
+   return tile.X>=origin.X&&tile.X<origin.X+2&&tile.Y>=origin.Y-1&&tile.Y<origin.Y+2;
+  }
+
   private void OnButtonPressed(object? sender,ButtonPressedEventArgs e)
   {
-   if(!Context.IsWorldReady||!e.Button.IsActionButton()||Game1.eventUp||Game1.activeClickableMenu!=null)return;
+   if(!Context.IsWorldReady||Game1.eventUp||Game1.activeClickableMenu!=null)return;
+   // Desktop/controller use the action button; on Android a tap arrives as a mouse click (MouseLeft).
+   bool isInteract=e.Button.IsActionButton()||e.Button.IsUseToolButton()||e.Button==SButton.MouseLeft;
+   if(!isInteract)return;
    GameLocation location=Game1.currentLocation;
-   Vector2 target=Game1.player.GetGrabTile();
+   Vector2 grabTile=Game1.player.GetGrabTile();
+   Vector2 tapTile=e.Cursor.Tile;
    foreach(Furniture furniture in location.furniture)
    {
     string id=furniture.ItemId;
     if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;
     Vector2 origin=furniture.TileLocation;
-    if(target.X<origin.X||target.X>=origin.X+2||target.Y<origin.Y||target.Y>=origin.Y+2)continue;
+    bool hit=InDoorArea(grabTile,origin)||InDoorArea(tapTile,origin);
+    Monitor.Log("Door input: button="+e.Button+" tap="+tapTile+" grab="+grabTile+" doorOrigin="+origin+" hit="+hit+" door="+(id==EntranceDoorId?"entrance":"return"),LogLevel.Debug);
+    if(!hit)continue;
     Helper.Input.Suppress(e.Button);
     if(id==EntranceDoorId)
     {
@@ -109,6 +124,7 @@ namespace StardewWinterWondersShowcase
       Game1.player.modData[OriginXKey]=((int)Game1.player.Tile.X).ToString();
       Game1.player.modData[OriginYKey]=((int)Game1.player.Tile.Y).ToString();
      }
+     Monitor.Log("Entering the Showcase.",LogLevel.Info);
      Game1.warpFarmer(LocationId,64,15,false);
     }
     else
@@ -117,6 +133,7 @@ namespace StardewWinterWondersShowcase
      if(Game1.player.modData.TryGetValue(OriginLocationKey,out string savedLocation)&&!string.IsNullOrWhiteSpace(savedLocation))destination=savedLocation;
      if(Game1.player.modData.TryGetValue(OriginXKey,out string savedX))int.TryParse(savedX,out x);
      if(Game1.player.modData.TryGetValue(OriginYKey,out string savedY))int.TryParse(savedY,out y);
+     Monitor.Log("Leaving the Showcase to "+destination+" "+x+","+y+".",LogLevel.Info);
      Game1.warpFarmer(destination,x,y,false);
     }
     return;
