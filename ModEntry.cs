@@ -42,8 +42,8 @@ namespace StardewWinterWondersShowcase
    if(e.NameWithoutLocale.IsEquivalentTo(DoorTextureAsset)){e.LoadFromModFile<Texture2D>("assets/ShowcaseDoors.png",AssetLoadPriority.Exclusive);return;}
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Furniture")) e.Edit(asset=>{
     var furniture=asset.AsDictionary<string,string>().Data;
-    furniture[EntranceDoorId]=EntranceDoorId+"/decor/2 2/2 2/1/0/2/Showcase Entrance Door/0/"+DoorTextureAsset+"/true";
-    furniture[ReturnDoorId]=ReturnDoorId+"/decor/2 2/2 2/1/0/2/Showcase Return Door/2/"+DoorTextureAsset+"/true";
+    furniture[EntranceDoorId]=EntranceDoorId+"/decor/2 3/2 2/1/0/2/Showcase Entrance Door/0/"+DoorTextureAsset+"/true";
+    furniture[ReturnDoorId]=ReturnDoorId+"/decor/2 3/2 2/1/0/2/Showcase Return Door/2/"+DoorTextureAsset+"/true";
    });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/LocationContexts")) e.Edit(asset=>{
     var contexts=asset.AsDictionary<string,LocationContextData>().Data;

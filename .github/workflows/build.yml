@@ -30,37 +30,7 @@ jobs:
       - name: Crop two Showcase door sprites from the uploaded furniture sheet
         run: |
           python -m pip install --quiet pillow
-          python - <<'PY'
-          from pathlib import Path
-          from PIL import Image
-          source = Path("assets/TileSheets_furniture_3_.png/TileSheets_furniture_3_.png")
-          if not source.is_file():
-              raise SystemExit(f"Missing uploaded furniture sheet: {source}")
-          image = Image.open(source).convert("RGBA")
-          if image.width < 128 or image.height < 32:
-              raise SystemExit(f"Furniture sheet is unexpectedly small: {image.size}")
-          # Visual inspection confirms separate 32x32 door cells in the top row:
-          # first door at x=0..31, fourth door at x=96..127.
-          entrance = image.crop((0, 0, 32, 32))
-          return_door = image.crop((96, 0, 128, 32))
-          for name, sprite in (("entrance", entrance), ("return", return_door)):
-              if sprite.size != (32, 32) or sprite.getchannel("A").getbbox() is None:
-                  raise SystemExit(f"{name} door crop is empty or invalid: {sprite.size}")
-          if entrance.tobytes() == return_door.tobytes():
-              raise SystemExit("The two Showcase door crops unexpectedly match.")
-          combined = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
-          combined.alpha_composite(entrance, (0, 0))
-          combined.alpha_composite(return_door, (32, 0))
-          output = Path("assets/ShowcaseDoors.png")
-          combined.save(output)
-          check = Image.open(output).convert("RGBA")
-          assert check.size == (64, 32), check.size
-          # A 2x2 furniture sprite has two horizontal slots in this 4x2-tile atlas.
-          # SpriteIndex 0 resolves to x=0; SpriteIndex 2 resolves to x=32 (the sprite is 2 tiles wide).
-          assert check.crop((0, 0, 32, 32)).tobytes() == entrance.tobytes()
-          assert check.crop((32, 0, 64, 32)).tobytes() == return_door.tobytes()
-          print(f"Created and pixel-verified {output}: first and fourth door cells.")
-          PY
+          python tools/crop_showcase_doors.py
       - name: Compile
         run: |
           dotnet restore StardewWinterWondersShowcase.csproj
@@ -85,7 +55,15 @@ jobs:
           assert len(entries)==1 and entries[0]==mod and mod.is_dir(), [p.name for p in entries]
           assert (mod/"content").is_dir() and (mod/"manifest.json").is_file() and (mod/"StardewWinterWondersShowcase.dll").is_file()
           assert not any(mod.rglob("*.zip"))
-          print("Install folder preflight passed.")
+          import json, hashlib
+          src_manifest=json.load(open("manifest.json",encoding="utf-8"))
+          out_manifest=json.load(open(mod/"manifest.json",encoding="utf-8"))
+          assert out_manifest["Version"]==src_manifest["Version"], (out_manifest["Version"], src_manifest["Version"])
+          from PIL import Image
+          atlas=Image.open(mod/"assets"/"ShowcaseDoors.png")
+          assert atlas.mode=="RGBA" and atlas.size==(64,48), (atlas.mode, atlas.size)
+          assert hashlib.sha256((mod/"assets"/"ShowcaseDoors.png").read_bytes()).digest()==hashlib.sha256(Path("assets/ShowcaseDoors.png").read_bytes()).digest()
+          print("Install folder preflight passed. Manifest version:", out_manifest["Version"], "| ShowcaseDoors.png", atlas.size)
           PY
       - uses: actions/upload-artifact@v4
         with:
