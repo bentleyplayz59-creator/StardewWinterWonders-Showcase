@@ -33,7 +33,7 @@ namespace StardewWinterWondersShowcase
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Mannequins")) e.Edit(asset=>{
     var mannequins=asset.AsDictionary<string,MannequinData>().Data;
     mannequins[MaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=true};
-    mannequins[FemaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",SpriteIndex=0,FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=false};
+    mannequins[FemaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=false};
    });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Locations")) e.Edit(asset=>{
     var data=asset.AsDictionary<string,LocationData>().Data;
