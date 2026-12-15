@@ -120,7 +120,7 @@ namespace StardewWinterWondersShowcase
   }
   private void AddCraftables(GameLocation loc)
   {
-   string[] ids={"13","HeavyFurnace","163","130","232","256","304","328","248"};
+   string[] ids={"13","HeavyFurnace","163","130","232","256","BigChest","BigStoneChest","248"};
    for(int i=0;i<ids.Length;i++){Vector2 tile=new Vector2(8+(i%5)*6,22+(i/5)*3);try{SObject item=ItemRegistry.Create<SObject>("(BC)"+ids[i]);item.TileLocation=tile;if(!loc.objects.ContainsKey(tile))loc.objects.Add(tile,item);}catch(Exception ex){Monitor.Log("Big craftable (BC)"+ids[i]+" failed: "+ex.Message,LogLevel.Warn);}}
   }
  }
