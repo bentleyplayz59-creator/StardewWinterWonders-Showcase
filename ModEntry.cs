@@ -37,11 +37,11 @@ namespace StardewWinterWondersShowcase
   private const string OriginYKey="BentleyPlayz.StardewWinterWondersShowcase.OriginY";
   // A door only reacts to a tap once it has been standing in the world this many ticks (60 ticks = 1 second).
   // This stops the tap that PLACES the door from also being read as a tap that USES it.
-  private const uint DoorMinAgeTicks=45;
+  private const int DoorMinAgeTicks=45;
   // After any warp, ignore door taps for this many ticks so the arrival tap can't bounce you straight back.
-  private const uint WarpCooldownTicks=60;
-  private readonly Dictionary<Furniture,uint> doorFirstSeen=new Dictionary<Furniture,uint>();
-  private uint lastWarpTick=0;
+  private const int WarpCooldownTicks=60;
+  private readonly Dictionary<Furniture,int> doorFirstSeen=new Dictionary<Furniture,int>();
+  private int lastWarpTick=-100000;
   private static readonly string[] Decorations={"ChristmasTree","PresentRed","PresentGreen","PresentBlue","PartyCrackers","GoldStar","TallCandyCane","ShortCandyCane","GarlandFence","GarlandFenceSide","FeastTableLong","FestiveRug","ChairLeft","StumpTable","ChairRight","Igloo","IceSerpent","IceSlime","IceCastle","SnowmanTopHat","SnowmanThin","SnowMound","SnowmanGreenHat","FrostedTree","FrostedBush","FrostedBushSmall","SnowySpringRider","SnowSandbox"};
   public override void Entry(IModHelper helper)
   {
@@ -143,12 +143,13 @@ namespace StardewWinterWondersShowcase
    if(!Context.IsWorldReady)return;
    GameLocation? location=Game1.currentLocation;
    if(location==null)return;
-   var seenNow=new Dictionary<Furniture,uint>();
+   int now=(int)Game1.ticks;
+   var seenNow=new Dictionary<Furniture,int>();
    foreach(Furniture furniture in location.furniture)
    {
     string id=furniture.ItemId;
     if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;
-    seenNow[furniture]=doorFirstSeen.TryGetValue(furniture,out uint first)?first:Game1.ticks;
+    seenNow[furniture]=doorFirstSeen.TryGetValue(furniture,out int first)?first:now;
    }
    doorFirstSeen.Clear();
    foreach(var pair in seenNow)doorFirstSeen[pair.Key]=pair.Value;
@@ -167,7 +168,8 @@ namespace StardewWinterWondersShowcase
    // Desktop/controller use the action button; on Android a tap arrives as a mouse click (MouseLeft).
    bool isInteract=e.Button.IsActionButton()||e.Button.IsUseToolButton()||e.Button==SButton.MouseLeft;
    if(!isInteract)return;
-   if(Game1.ticks-lastWarpTick<WarpCooldownTicks)return;
+   int now=(int)Game1.ticks;
+   if(now-lastWarpTick<WarpCooldownTicks)return;
    GameLocation location=Game1.currentLocation;
    Vector2 grabTile=Game1.player.GetGrabTile();
    Vector2 tapTile=e.Cursor.Tile;
@@ -179,12 +181,12 @@ namespace StardewWinterWondersShowcase
     bool hit=InDoorArea(grabTile,origin)||InDoorArea(tapTile,origin);
     if(!hit)continue;
     // Only a door that has been standing for a moment counts; the tap that placed it does not.
-    bool known=doorFirstSeen.TryGetValue(furniture,out uint firstSeen);
-    uint age=known?Game1.ticks-firstSeen:0;
+    bool known=doorFirstSeen.TryGetValue(furniture,out int firstSeen);
+    int age=known?now-firstSeen:0;
     Monitor.Log("Door input: button="+e.Button+" tap="+tapTile+" grab="+grabTile+" doorOrigin="+origin+" age="+(known?age.ToString():"new")+" door="+(id==EntranceDoorId?"entrance":"return"),LogLevel.Debug);
     if(!known||age<DoorMinAgeTicks)continue;
     Helper.Input.Suppress(e.Button);
-    lastWarpTick=Game1.ticks;
+    lastWarpTick=now;
     if(id==EntranceDoorId)
     {
      if(location.Name!=LocationId)
