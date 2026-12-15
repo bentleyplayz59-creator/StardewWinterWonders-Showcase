@@ -1,0 +1,61 @@
+name: Build Stardew Winter Wonders Showcase
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+      - name: Fetch SMAPI reference assemblies
+        uses: actions/checkout@v4
+        with:
+          repository: StardewModders/mod-reference-assemblies
+          ref: main
+          fetch-depth: 1
+          path: __mod_ref_assemblies
+      - name: Install SMAPI reference assemblies
+        run: |
+          mkdir -p "$HOME/.steam/steam/steamapps/common"
+          mv __mod_ref_assemblies "$HOME/.steam/steam/steamapps/common/Stardew Valley"
+      - name: Restore and compile
+        run: |
+          dotnet restore StardewWinterWondersShowcase.csproj
+          dotnet build StardewWinterWondersShowcase.csproj -c Release --no-restore
+      - name: Assemble and validate install folder
+        run: |
+          MOD=release/StardewWinterWondersShowcase
+          mkdir -p "$MOD/content" "$MOD/assets"
+          cp manifest.json "$MOD/"
+          cp bin/Release/net6.0/StardewWinterWondersShowcase.dll "$MOD/"
+          cp assets/ShowcaseMap.tmx "$MOD/assets/"
+          cp -R assets/Maps "$MOD/assets/Maps"
+          test -s "$MOD/manifest.json"
+          test -s "$MOD/StardewWinterWondersShowcase.dll"
+          test -s "$MOD/assets/ShowcaseMap.tmx"
+          test -s "$MOD/assets/Maps/Maps_spring_outdoorsTileSheet.png"
+          python - <<'PY'
+          from pathlib import Path
+          root=Path("release"); mod=root/"StardewWinterWondersShowcase"
+          entries=list(root.iterdir())
+          assert len(entries)==1 and entries[0]==mod and mod.is_dir(), [p.name for p in entries]
+          assert (mod/"content").is_dir() and (mod/"manifest.json").is_file()
+          assert (mod/"StardewWinterWondersShowcase.dll").is_file()
+          assert not any(mod.rglob("*.zip"))
+          print("Install folder passed: one mod root, manifest, DLL, content folder, and map assets.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StardewWinterWondersShowcase
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
