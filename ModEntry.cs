@@ -23,7 +23,7 @@ namespace StardewWinterWondersShowcase
    if(e.NameWithoutLocale.IsEquivalentTo(MapAssetName)){e.LoadFromModFile<Map>("assets/ShowcaseMap.tmx",AssetLoadPriority.Exclusive);return;}
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Locations")) e.Edit(asset=>{
     var data=asset.AsDictionary<string,LocationData>().Data;
-    data[LocationId]=new LocationData{DisplayName="Winter Wonders Showcase",DefaultArrivalTile=new Point(64,15),CreateOnLoad=new CreateLocationData{MapPath=MapAssetName},CanPlantHere=false,CanBuildHere=false};
+    data[LocationId]=new LocationData{DisplayName="Winter Wonders Showcase",DefaultArrivalTile=new Point(64,15),CreateOnLoad=new CreateLocationData{MapPath=MapAssetName},CanPlantHere=false};
    });
   }
   private void OnSaveLoaded(object? sender,SaveLoadedEventArgs e)
@@ -41,7 +41,7 @@ namespace StardewWinterWondersShowcase
   }
   private void SpawnMannequin(GameLocation loc,Vector2 tile,string hat,string shirt,string pants,string boots,bool male)
   {
-   try{if(loc.objects.ContainsKey(tile))return;Mannequin m=ItemRegistry.Create<Mannequin>("(M)PlainMannequin");m.TileLocation=tile;m.displayAsMale.Value=male;m.hat.Value=ItemRegistry.Create<Hat>(hat);m.shirt.Value=ItemRegistry.Create<Clothing>(shirt);m.pants.Value=ItemRegistry.Create<Clothing>(pants);m.boots.Value=ItemRegistry.Create<Boots>(boots);loc.objects.Add(tile,m);}
+   try{if(loc.objects.ContainsKey(tile))return;Mannequin m=ItemRegistry.Create<Mannequin>("(M)PlainMannequin");m.TileLocation=tile;m.hat.Value=ItemRegistry.Create<Hat>(hat);m.shirt.Value=ItemRegistry.Create<Clothing>(shirt);m.pants.Value=ItemRegistry.Create<Clothing>(pants);m.boots.Value=ItemRegistry.Create<Boots>(boots);loc.objects.Add(tile,m);}
    catch(Exception ex){Monitor.Log("Mannequin at "+tile+" failed: "+ex.Message,LogLevel.Error);}
   }
   private void AddFenceCircles(GameLocation loc)
