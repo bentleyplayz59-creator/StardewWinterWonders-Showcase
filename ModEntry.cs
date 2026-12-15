@@ -6,6 +6,7 @@ using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.GameData.Locations;
 using StardewValley.Objects;
+using StardewValley.TerrainFeatures;
 using xTile;
 using SObject = StardewValley.Object;
 
@@ -15,7 +16,7 @@ namespace StardewWinterWondersShowcase
  {
   private const string LocationId="BentleyPlayz.StardewWinterWondersShowcase_Showcase";
   private const string MapAssetName="Maps/BentleyPlayz.StardewWinterWondersShowcase_Showcase";
-  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v2";
+  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v3";
   private static readonly string[] Decorations={"ChristmasTree","PresentRed","PresentGreen","PresentBlue","PartyCrackers","GoldStar","TallCandyCane","ShortCandyCane","GarlandFence","GarlandFenceSide","FeastTableLong","FestiveRug","ChairLeft","StumpTable","ChairRight","Igloo","IceSerpent","IceSlime","IceCastle","SnowmanTopHat","SnowmanThin","SnowMound","SnowmanGreenHat","FrostedTree","FrostedBush","FrostedBushSmall","SnowySpringRider","SnowSandbox"};
   public override void Entry(IModHelper helper){helper.Events.Content.AssetRequested+=OnAssetRequested;helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;}
   private void OnAssetRequested(object? sender,AssetRequestedEventArgs e)
@@ -33,6 +34,20 @@ namespace StardewWinterWondersShowcase
    if(loc==null){Monitor.Log("Showcase location was not created; check Data/Locations registration.",LogLevel.Error);return;}
    if(loc.modData.ContainsKey(InitFlag))return;
    loc.objects.Clear();loc.terrainFeatures.Clear();loc.largeTerrainFeatures.Clear();loc.resourceClumps.Clear();loc.buildings.Clear();loc.furniture.Clear();
+   int startX=4,endX=76,startY=8,endY=58;
+   for(int x=startX;x<=endX;x++)
+   {
+    for(int y=startY;y<=endY;y++)
+    {
+     Vector2 tile=new Vector2(x,y);
+     if(loc.isTilePassable(new xTile.Dimensions.Location(x,y),Game1.viewport)&&!loc.isWaterTile(x,y))
+     {
+      var floor=new Flooring("9");
+      floor.Location=loc;
+      loc.terrainFeatures[tile]=floor;
+     }
+    }
+   }
    SpawnMannequin(loc,new Vector2(38,15),"(H)BentleyPlayz.StardewWinterWonders_JollyHat","(S)BentleyPlayz.StardewWinterWonders_SantaShirt","(P)BentleyPlayz.StardewWinterWonders_SantaPants","(B)BentleyPlayz.StardewWinterWonders_SantaBoots");
    SpawnMannequin(loc,new Vector2(40,15),"(H)BentleyPlayz.StardewWinterWonders_ElfHat","(S)BentleyPlayz.StardewWinterWonders_ElfShirt","(P)BentleyPlayz.StardewWinterWonders_ElfPants","(B)BentleyPlayz.StardewWinterWonders_ElfBoots");
    AddFenceCircles(loc);AddDecorations(loc);AddCraftables(loc);
