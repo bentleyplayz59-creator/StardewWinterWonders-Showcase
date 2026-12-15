@@ -25,6 +25,9 @@ namespace StardewWinterWondersShowcase
   private const string EntranceDoorId="BentleyPlayz.StardewWinterWondersShowcase_EntranceDoor";
   private const string ReturnDoorId="BentleyPlayz.StardewWinterWondersShowcase_ReturnDoor";
   private const string DoorTextureAsset="Mods/BentleyPlayz.StardewWinterWondersShowcase/ShowcaseDoors";
+  // Data/Furniture entries are '/'-delimited strings, so a texture path containing '/' gets split
+  // and the game ends up loading just "Mods". Backslashes survive the split and are normalized by the game.
+  private const string DoorTextureFurnitureField="Mods\\BentleyPlayz.StardewWinterWondersShowcase\\ShowcaseDoors";
   private const string DoorGrantFlag="BentleyPlayz.StardewWinterWondersShowcase.DoorsGranted";
   private const string OriginLocationKey="BentleyPlayz.StardewWinterWondersShowcase.OriginLocation";
   private const string OriginXKey="BentleyPlayz.StardewWinterWondersShowcase.OriginX";
@@ -42,8 +45,8 @@ namespace StardewWinterWondersShowcase
    if(e.NameWithoutLocale.IsEquivalentTo(DoorTextureAsset)){e.LoadFromModFile<Texture2D>("assets/ShowcaseDoors.png",AssetLoadPriority.Exclusive);return;}
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Furniture")) e.Edit(asset=>{
     var furniture=asset.AsDictionary<string,string>().Data;
-    furniture[EntranceDoorId]=EntranceDoorId+"/decor/2 3/2 2/1/0/2/Showcase Entrance Door/0/"+DoorTextureAsset+"/true";
-    furniture[ReturnDoorId]=ReturnDoorId+"/decor/2 3/2 2/1/0/2/Showcase Return Door/2/"+DoorTextureAsset+"/true";
+    furniture[EntranceDoorId]=EntranceDoorId+"/decor/2 3/2 2/1/0/2/Showcase Entrance Door/0/"+DoorTextureFurnitureField+"/true";
+    furniture[ReturnDoorId]=ReturnDoorId+"/decor/2 3/2 2/1/0/2/Showcase Return Door/2/"+DoorTextureFurnitureField+"/true";
    });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/LocationContexts")) e.Edit(asset=>{
     var contexts=asset.AsDictionary<string,LocationContextData>().Data;
