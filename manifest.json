@@ -1,7 +1,7 @@
 {
   "Name": "Stardew Winter Wonders Showcase",
   "Author": "BentleyPlayz",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Description": "A clean showcase location for Winter Wonders fences, outfits, decorations, and craftables.",
   "UniqueID": "BentleyPlayz.StardewWinterWondersShowcase",
   "EntryDll": "StardewWinterWondersShowcase.dll",
