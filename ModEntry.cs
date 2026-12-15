@@ -4,13 +4,15 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
-using StardewModdingAPI.Utilities;
 using StardewValley;
 using StardewValley.GameData.Locations;
 using StardewValley.GameData.LocationContexts;
 using StardewValley.GameData;
 using StardewValley.Objects;
 using xTile;
+using xTile.Dimensions;
+using xTile.Layers;
+using xTile.Tiles;
 using SObject = StardewValley.Object;
 
 namespace StardewWinterWondersShowcase
@@ -33,16 +35,29 @@ namespace StardewWinterWondersShowcase
   private const string OriginLocationKey="BentleyPlayz.StardewWinterWondersShowcase.OriginLocation";
   private const string OriginXKey="BentleyPlayz.StardewWinterWondersShowcase.OriginX";
   private const string OriginYKey="BentleyPlayz.StardewWinterWondersShowcase.OriginY";
+  // A door only reacts to a tap once it has been standing in the world this many ticks (60 ticks = 1 second).
+  // This stops the tap that PLACES the door from also being read as a tap that USES it.
+  private const uint DoorMinAgeTicks=45;
+  // After any warp, ignore door taps for this many ticks so the arrival tap can't bounce you straight back.
+  private const uint WarpCooldownTicks=60;
+  private readonly Dictionary<Furniture,uint> doorFirstSeen=new Dictionary<Furniture,uint>();
+  private uint lastWarpTick=0;
   private static readonly string[] Decorations={"ChristmasTree","PresentRed","PresentGreen","PresentBlue","PartyCrackers","GoldStar","TallCandyCane","ShortCandyCane","GarlandFence","GarlandFenceSide","FeastTableLong","FestiveRug","ChairLeft","StumpTable","ChairRight","Igloo","IceSerpent","IceSlime","IceCastle","SnowmanTopHat","SnowmanThin","SnowMound","SnowmanGreenHat","FrostedTree","FrostedBush","FrostedBushSmall","SnowySpringRider","SnowSandbox"};
   public override void Entry(IModHelper helper)
   {
    helper.Events.Content.AssetRequested+=OnAssetRequested;
    helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;
+   helper.Events.GameLoop.UpdateTicked+=OnUpdateTicked;
    helper.Events.Input.ButtonPressed+=OnButtonPressed;
   }
   private void OnAssetRequested(object? sender,AssetRequestedEventArgs e)
   {
-   if(e.NameWithoutLocale.IsEquivalentTo(MapAssetName)){e.LoadFromModFile<Map>("assets/ShowcaseMap.tmx",AssetLoadPriority.Exclusive);return;}
+   if(e.NameWithoutLocale.IsEquivalentTo(MapAssetName))
+   {
+    e.LoadFromModFile<Map>("assets/ShowcaseMap.tmx",AssetLoadPriority.Exclusive);
+    e.Edit(asset=>SmoothGround(asset.AsMap().Data));
+    return;
+   }
    if(e.NameWithoutLocale.IsEquivalentTo(DoorTextureAsset)){e.LoadFromModFile<Texture2D>("assets/ShowcaseDoors.png",AssetLoadPriority.Exclusive);return;}
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Furniture")) e.Edit(asset=>{
     var furniture=asset.AsDictionary<string,string>().Data;
@@ -63,6 +78,36 @@ namespace StardewWinterWondersShowcase
     data[LocationId]=new LocationData{DisplayName="Winter Wonders Showcase",DefaultArrivalTile=new Point(64,15),CreateOnLoad=new CreateLocationData{MapPath=MapAssetName},CanPlantHere=false};
    });
   }
+
+  // The map's whole Back layer is one tile from the small "extra_tiles" sheet, which is a grass-to-dirt EDGE piece
+  // (grass with an orange corner). Repeated across the map it looks like orange triangles all over the ground.
+  // Swap every one of those for the plain grass tile (index 351) from the main spring outdoors sheet.
+  private void SmoothGround(Map map)
+  {
+   try
+   {
+    Layer? back=map.GetLayer("Back");
+    TileSheet? extra=map.GetTileSheet("extra_tiles");
+    TileSheet? grassSheet=map.GetTileSheet("untitled tile sheet");
+    if(back==null||extra==null||grassSheet==null){Monitor.Log("Couldn't smooth the Showcase ground: Back layer or tilesheets not found.",LogLevel.Warn);return;}
+    int replaced=0;
+    for(int x=0;x<back.LayerWidth;x++)
+    {
+     for(int y=0;y<back.LayerHeight;y++)
+     {
+      Tile? tile=back.Tiles[x,y];
+      if(tile!=null&&tile.TileSheet.Id==extra.Id)
+      {
+       back.Tiles[x,y]=new StaticTile(back,grassSheet,BlendMode.Alpha,351);
+       replaced++;
+      }
+     }
+    }
+    Monitor.Log("Smoothed the Showcase ground: replaced "+replaced+" tiles with plain grass.",LogLevel.Debug);
+   }
+   catch(Exception ex){Monitor.Log("Couldn't smooth the Showcase ground: "+ex,LogLevel.Warn);}
+  }
+
   private void OnSaveLoaded(object? sender,SaveLoadedEventArgs e)
   {
    if(!Context.IsMainPlayer)return;
@@ -91,6 +136,24 @@ namespace StardewWinterWondersShowcase
    catch(Exception ex){Monitor.Log("Couldn't grant Showcase doors: "+ex,LogLevel.Error);}
   }
 
+  // Remember the tick on which each placed door was first seen in the current location, so a door that was
+  // JUST placed can't be used by the very tap that placed it.
+  private void OnUpdateTicked(object? sender,UpdateTickedEventArgs e)
+  {
+   if(!Context.IsWorldReady)return;
+   GameLocation? location=Game1.currentLocation;
+   if(location==null)return;
+   var seenNow=new Dictionary<Furniture,uint>();
+   foreach(Furniture furniture in location.furniture)
+   {
+    string id=furniture.ItemId;
+    if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;
+    seenNow[furniture]=doorFirstSeen.TryGetValue(furniture,out uint first)?first:Game1.ticks;
+   }
+   doorFirstSeen.Clear();
+   foreach(var pair in seenNow)doorFirstSeen[pair.Key]=pair.Value;
+  }
+
   // The door sprite is 2x3 tiles but its bounding box is only the bottom 2x2, so the top sprite row
   // sits one tile above the furniture's TileLocation. Count that row as part of the door.
   private static bool InDoorArea(Vector2 tile,Vector2 origin)
@@ -104,6 +167,7 @@ namespace StardewWinterWondersShowcase
    // Desktop/controller use the action button; on Android a tap arrives as a mouse click (MouseLeft).
    bool isInteract=e.Button.IsActionButton()||e.Button.IsUseToolButton()||e.Button==SButton.MouseLeft;
    if(!isInteract)return;
+   if(Game1.ticks-lastWarpTick<WarpCooldownTicks)return;
    GameLocation location=Game1.currentLocation;
    Vector2 grabTile=Game1.player.GetGrabTile();
    Vector2 tapTile=e.Cursor.Tile;
@@ -113,9 +177,14 @@ namespace StardewWinterWondersShowcase
     if(id!=EntranceDoorId&&id!=ReturnDoorId)continue;
     Vector2 origin=furniture.TileLocation;
     bool hit=InDoorArea(grabTile,origin)||InDoorArea(tapTile,origin);
-    Monitor.Log("Door input: button="+e.Button+" tap="+tapTile+" grab="+grabTile+" doorOrigin="+origin+" hit="+hit+" door="+(id==EntranceDoorId?"entrance":"return"),LogLevel.Debug);
     if(!hit)continue;
+    // Only a door that has been standing for a moment counts; the tap that placed it does not.
+    bool known=doorFirstSeen.TryGetValue(furniture,out uint firstSeen);
+    uint age=known?Game1.ticks-firstSeen:0;
+    Monitor.Log("Door input: button="+e.Button+" tap="+tapTile+" grab="+grabTile+" doorOrigin="+origin+" age="+(known?age.ToString():"new")+" door="+(id==EntranceDoorId?"entrance":"return"),LogLevel.Debug);
+    if(!known||age<DoorMinAgeTicks)continue;
     Helper.Input.Suppress(e.Button);
+    lastWarpTick=Game1.ticks;
     if(id==EntranceDoorId)
     {
      if(location.Name!=LocationId)
