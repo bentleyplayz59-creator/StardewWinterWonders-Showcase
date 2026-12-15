@@ -25,6 +25,7 @@ namespace StardewWinterWondersShowcase
   private const string MaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin";
   private const string FemaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin";
   private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v8";
+  private const string SignFlag="BentleyPlayz.StardewWinterWondersShowcase.Signs.v1";
   private const string EntranceDoorId="BentleyPlayz.StardewWinterWondersShowcase_EntranceDoor";
   private const string ReturnDoorId="BentleyPlayz.StardewWinterWondersShowcase_ReturnDoor";
   private const string DoorTextureAsset="Mods/BentleyPlayz.StardewWinterWondersShowcase/ShowcaseDoors";
@@ -114,11 +115,17 @@ namespace StardewWinterWondersShowcase
    GrantDoorItems();
    GameLocation? loc=Game1.getLocationFromName(LocationId);
    if(loc==null){Monitor.Log("Showcase location was not created; check Data/Locations registration.",LogLevel.Error);return;}
-   if(loc.modData.ContainsKey(InitFlag))return;
+   if(loc.modData.ContainsKey(InitFlag))
+   {
+    // Existing saves already have their showcase items. Add the new signs once without rebuilding the display.
+    if(!loc.modData.ContainsKey(SignFlag)){AddItemSigns(loc);loc.modData[SignFlag]="true";}
+    return;
+   }
    loc.objects.Clear();loc.terrainFeatures.Clear();loc.largeTerrainFeatures.Clear();loc.resourceClumps.Clear();loc.buildings.Clear();loc.furniture.Clear();
    SpawnEquippedMannequin(loc,new Vector2(38,15),"(H)BentleyPlayz.StardewWinterWonders_JollyHat","(S)BentleyPlayz.StardewWinterWonders_SantaShirt","(P)BentleyPlayz.StardewWinterWonders_SantaPants","(B)BentleyPlayz.StardewWinterWonders_SantaBoots",false);
    SpawnEquippedMannequin(loc,new Vector2(40,15),"(H)BentleyPlayz.StardewWinterWonders_ElfHat","(S)BentleyPlayz.StardewWinterWonders_ElfShirt","(P)BentleyPlayz.StardewWinterWonders_ElfPants","(B)BentleyPlayz.StardewWinterWonders_ElfBoots",true);
    AddFenceCircles(loc);AddDecorations(loc);AddCraftables(loc);AddItemSigns(loc);
+   loc.modData[SignFlag]="true";
    loc.modData[InitFlag]="true";
    Monitor.Log("Showcase initialized. Warp with: debug warp "+LocationId+" 64 15",LogLevel.Info);
   }
