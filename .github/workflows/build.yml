@@ -27,11 +27,11 @@ jobs:
         run: |
           mkdir -p "$HOME/.steam/steam/steamapps/common"
           mv __mod_ref_assemblies "$HOME/.steam/steam/steamapps/common/Stardew Valley"
-      - name: Restore and compile
+      - name: Compile
         run: |
           dotnet restore StardewWinterWondersShowcase.csproj
           dotnet build StardewWinterWondersShowcase.csproj -c Release --no-restore
-      - name: Assemble and validate install folder
+      - name: Assemble install folder
         run: |
           MOD=release/StardewWinterWondersShowcase
           mkdir -p "$MOD/content" "$MOD/assets"
@@ -45,13 +45,11 @@ jobs:
           test -s "$MOD/assets/Maps/Maps_spring_outdoorsTileSheet.png"
           python - <<'PY'
           from pathlib import Path
-          root=Path("release"); mod=root/"StardewWinterWondersShowcase"
-          entries=list(root.iterdir())
+          root=Path("release"); mod=root/"StardewWinterWondersShowcase"; entries=list(root.iterdir())
           assert len(entries)==1 and entries[0]==mod and mod.is_dir(), [p.name for p in entries]
-          assert (mod/"content").is_dir() and (mod/"manifest.json").is_file()
-          assert (mod/"StardewWinterWondersShowcase.dll").is_file()
+          assert (mod/"content").is_dir() and (mod/"manifest.json").is_file() and (mod/"StardewWinterWondersShowcase.dll").is_file()
           assert not any(mod.rglob("*.zip"))
-          print("Install folder passed: one mod root, manifest, DLL, content folder, and map assets.")
+          print("Install folder preflight passed.")
           PY
       - uses: actions/upload-artifact@v4
         with:

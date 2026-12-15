@@ -2,10 +2,15 @@
   "Name": "Stardew Winter Wonders Showcase",
   "Author": "BentleyPlayz",
   "Version": "1.0.0",
-  "Description": "A dedicated, clean showcase location for Winter Wonders fences, outfits, decorations, and craftables.",
+  "Description": "A clean showcase location for Winter Wonders fences, outfits, decorations, and craftables.",
   "UniqueID": "BentleyPlayz.StardewWinterWondersShowcase",
   "EntryDll": "StardewWinterWondersShowcase.dll",
   "MinimumApiVersion": "4.0.0",
   "UpdateKeys": [],
-  "Dependencies": [{"UniqueID":"BentleyPlayz.StardewWinterWonders","IsRequired":true}]
+  "Dependencies": [
+    {
+      "UniqueID": "BentleyPlayz.StardewWinterWonders",
+      "IsRequired": true
+    }
+  ]
 }
