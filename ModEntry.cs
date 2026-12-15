@@ -35,7 +35,7 @@ namespace StardewWinterWondersShowcase
    });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Locations")) e.Edit(asset=>{
     var data=asset.AsDictionary<string,LocationData>().Data;
-    data[LocationId]=new LocationData{DisplayName="Winter Wonders Showcase",DefaultArrivalTile=new Point(64,15),CreateOnLoad=new CreateLocationData{MapPath=MapAssetName},CanPlantHere=false,CanBuildHere=false};
+    data[LocationId]=new LocationData{DisplayName="Winter Wonders Showcase",DefaultArrivalTile=new Point(64,15),CreateOnLoad=new CreateLocationData{MapPath=MapAssetName},CanPlantHere=false};
    });
   }
   private void OnSaveLoaded(object? sender,SaveLoadedEventArgs e)
