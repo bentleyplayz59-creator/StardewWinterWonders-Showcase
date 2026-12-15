@@ -5,6 +5,8 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.GameData.Locations;
+using StardewValley.GameData.LocationContexts;
+using StardewValley.GameData.Mannequins;
 using StardewValley.Objects;
 using xTile;
 using SObject = StardewValley.Object;
@@ -18,20 +20,20 @@ namespace StardewWinterWondersShowcase
   private const string LocationContextId="BentleyPlayz.StardewWinterWondersShowcase.Spring";
   private const string MaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin";
   private const string FemaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin";
-  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v5";
+  private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v6";
   private static readonly string[] Decorations={"ChristmasTree","PresentRed","PresentGreen","PresentBlue","PartyCrackers","GoldStar","TallCandyCane","ShortCandyCane","GarlandFence","GarlandFenceSide","FeastTableLong","FestiveRug","ChairLeft","StumpTable","ChairRight","Igloo","IceSerpent","IceSlime","IceCastle","SnowmanTopHat","SnowmanThin","SnowMound","SnowmanGreenHat","FrostedTree","FrostedBush","FrostedBushSmall","SnowySpringRider","SnowSandbox"};
   public override void Entry(IModHelper helper){helper.Events.Content.AssetRequested+=OnAssetRequested;helper.Events.GameLoop.SaveLoaded+=OnSaveLoaded;}
   private void OnAssetRequested(object? sender,AssetRequestedEventArgs e)
   {
    if(e.NameWithoutLocale.IsEquivalentTo(MapAssetName)){e.LoadFromModFile<Map>("assets/ShowcaseMap.tmx",AssetLoadPriority.Exclusive);return;}
    if(e.NameWithoutLocale.IsEquivalentTo("Data/LocationContexts")) e.Edit(asset=>{
-    var contexts=asset.AsDictionary<string,ShowcaseLocationContextData>().Data;
-    contexts[LocationContextId]=new ShowcaseLocationContextData{Name=LocationContextId,SeasonOverride="spring"};
+    var contexts=asset.AsDictionary<string,LocationContextData>().Data;
+    contexts[LocationContextId]=new LocationContextData{SeasonOverride="spring"};
    });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Mannequins")) e.Edit(asset=>{
-    var mannequins=asset.AsDictionary<string,ShowcaseMannequinData>().Data;
-    mannequins[MaleMannequinId]=new ShowcaseMannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",SpriteIndex=0,FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=true};
-    mannequins[FemaleMannequinId]=new ShowcaseMannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",SpriteIndex=0,FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=false};
+    var mannequins=asset.AsDictionary<string,MannequinData>().Data;
+    mannequins[MaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",SpriteIndex=0,FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=true};
+    mannequins[FemaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",SpriteIndex=0,FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=false};
    });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Locations")) e.Edit(asset=>{
     var data=asset.AsDictionary<string,LocationData>().Data;
@@ -58,31 +60,21 @@ namespace StardewWinterWondersShowcase
     if(location.objects.ContainsKey(tile))return;
     string mannequinId=maleVariant?MaleMannequinId:FemaleMannequinId;
     var mannequin=ItemRegistry.Create<Mannequin>("(M)"+mannequinId);
+    mannequin.TileLocation=tile;
+    mannequin.Location=location;
     mannequin.placementAction(location,(int)tile.X*64,(int)tile.Y*64,Game1.player);
     if(location.objects.TryGetValue(tile,out SObject placed)&&placed is Mannequin placedMannequin)
     {
      placedMannequin.Location=location;
+     placedMannequin.TileLocation=tile;
      if(!string.IsNullOrEmpty(hatId))placedMannequin.hat.Value=ItemRegistry.Create<Hat>(hatId);
      if(!string.IsNullOrEmpty(shirtId))placedMannequin.shirt.Value=ItemRegistry.Create<Clothing>(shirtId);
      if(!string.IsNullOrEmpty(pantsId))placedMannequin.pants.Value=ItemRegistry.Create<Clothing>(pantsId);
      if(!string.IsNullOrEmpty(bootsId))placedMannequin.boots.Value=ItemRegistry.Create<Boots>(bootsId);
     }
+    else Monitor.Log("Mannequin placement did not create an object at "+tile,LogLevel.Error);
    }
    catch(Exception ex){Monitor.Log("Mannequin at "+tile+" failed: "+ex,LogLevel.Error);}
-  }
-  private sealed class ShowcaseLocationContextData
-  {
-   public string Name {get;set;}="";
-   public string SeasonOverride {get;set;}="spring";
-  }
-  private sealed class ShowcaseMannequinData
-  {
-   public string DisplayName {get;set;}="Showcase Mannequin";
-   public string Description {get;set;}="A mannequin for displaying the Winter Wonders outfit.";
-   public string Texture {get;set;}="TileSheets/Mannequins";
-   public int SpriteIndex {get;set;}
-   public string FarmerTexture {get;set;}="Characters/Farmer/farmer_base";
-   public bool DisplaysClothingAsMale {get;set;}=true;
   }
   private void AddFenceCircles(GameLocation location)
   {
