@@ -39,17 +39,27 @@ jobs:
           image = Image.open(source).convert("RGBA")
           if image.width < 128 or image.height < 32:
               raise SystemExit(f"Furniture sheet is unexpectedly small: {image.size}")
-          # The first and fourth door designs are the two distinct choices reviewed from the sheet.
+          # Visual inspection confirms separate 32x32 door cells in the top row:
+          # first door at x=0..31, fourth door at x=96..127.
           entrance = image.crop((0, 0, 32, 32))
           return_door = image.crop((96, 0, 128, 32))
+          for name, sprite in (("entrance", entrance), ("return", return_door)):
+              if sprite.size != (32, 32) or sprite.getchannel("A").getbbox() is None:
+                  raise SystemExit(f"{name} door crop is empty or invalid: {sprite.size}")
+          if entrance.tobytes() == return_door.tobytes():
+              raise SystemExit("The two Showcase door crops unexpectedly match.")
           combined = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
           combined.alpha_composite(entrance, (0, 0))
           combined.alpha_composite(return_door, (32, 0))
           output = Path("assets/ShowcaseDoors.png")
           combined.save(output)
-          check = Image.open(output)
+          check = Image.open(output).convert("RGBA")
           assert check.size == (64, 32), check.size
-          print(f"Created {output} with two 32x32 door sprites.")
+          # A 2x2 furniture sprite has two horizontal slots in this 4x2-tile atlas.
+          # SpriteIndex 0 resolves to x=0; SpriteIndex 1 resolves to x=32.
+          assert check.crop((0, 0, 32, 32)).tobytes() == entrance.tobytes()
+          assert check.crop((32, 0, 64, 32)).tobytes() == return_door.tobytes()
+          print(f"Created and pixel-verified {output}: first and fourth door cells.")
           PY
       - name: Compile
         run: |
