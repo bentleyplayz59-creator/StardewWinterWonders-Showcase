@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Buildings;
 using StardewValley.GameData.Locations;
 using StardewValley.GameData.LocationContexts;
 using StardewValley.GameData;
@@ -25,7 +26,9 @@ namespace StardewWinterWondersShowcase
   private const string MaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_MaleMannequin";
   private const string FemaleMannequinId="BentleyPlayz.StardewWinterWondersShowcase_FemaleMannequin";
   private const string InitFlag="BentleyPlayz.StardewWinterWondersShowcase.Initialized.v8";
-  private const string SignFlag="BentleyPlayz.StardewWinterWondersShowcase.Signs.v1";
+  private const string SignFlag="BentleyPlayz.StardewWinterWondersShowcase.Signs.v2";
+  private const string ShowcaseBuildingKey="BentleyPlayz.StardewWinterWondersShowcase.ShowcaseBuilding";
+  private const string ShowcaseReturnDoorKey="BentleyPlayz.StardewWinterWondersShowcase.ShowcaseReturnDoor";
   private const string EntranceDoorId="BentleyPlayz.StardewWinterWondersShowcase_EntranceDoor";
   private const string ReturnDoorId="BentleyPlayz.StardewWinterWondersShowcase_ReturnDoor";
   private const string DoorTextureAsset="Mods/BentleyPlayz.StardewWinterWondersShowcase/ShowcaseDoors";
@@ -117,14 +120,19 @@ namespace StardewWinterWondersShowcase
    if(loc==null){Monitor.Log("Showcase location was not created; check Data/Locations registration.",LogLevel.Error);return;}
    if(loc.modData.ContainsKey(InitFlag))
    {
-    // Existing saves already have their showcase items. Add the new signs once without rebuilding the display.
+    // Repair object location references on existing saves, then add the new building displays and permanent return door.
+    RestoreObjectLocations(loc);
+    EnsureShowcaseBuildings(loc);
+    EnsureReturnDoor(loc);
     if(!loc.modData.ContainsKey(SignFlag)){AddItemSigns(loc);loc.modData[SignFlag]="true";}
     return;
    }
    loc.objects.Clear();loc.terrainFeatures.Clear();loc.largeTerrainFeatures.Clear();loc.resourceClumps.Clear();loc.buildings.Clear();loc.furniture.Clear();
    SpawnEquippedMannequin(loc,new Vector2(38,15),"(H)BentleyPlayz.StardewWinterWonders_JollyHat","(S)BentleyPlayz.StardewWinterWonders_SantaShirt","(P)BentleyPlayz.StardewWinterWonders_SantaPants","(B)BentleyPlayz.StardewWinterWonders_SantaBoots",false);
    SpawnEquippedMannequin(loc,new Vector2(40,15),"(H)BentleyPlayz.StardewWinterWonders_ElfHat","(S)BentleyPlayz.StardewWinterWonders_ElfShirt","(P)BentleyPlayz.StardewWinterWonders_ElfPants","(B)BentleyPlayz.StardewWinterWonders_ElfBoots",true);
-   AddFenceCircles(loc);AddDecorations(loc);AddCraftables(loc);AddItemSigns(loc);
+   AddFenceCircles(loc);AddDecorations(loc);AddCraftables(loc);
+   EnsureShowcaseBuildings(loc);EnsureReturnDoor(loc);RestoreObjectLocations(loc);
+   AddItemSigns(loc);
    loc.modData[SignFlag]="true";
    loc.modData[InitFlag]="true";
    Monitor.Log("Showcase initialized. Warp with: debug warp "+LocationId+" 64 15",LogLevel.Info);
@@ -280,7 +288,61 @@ namespace StardewWinterWondersShowcase
   }
   private void AddDecorations(GameLocation loc)
   {
-   for(int i=0;i<Decorations.Length;i++){int x=7+(i%7)*10,y=28+(i/7)*9;string id="BentleyPlayz.StardewWinterWonders_"+Decorations[i];try{Furniture f=ItemRegistry.Create<Furniture>("(F)"+id);f.TileLocation=new Vector2(x,y);loc.furniture.Add(f);}catch(Exception ex){Monitor.Log("Decoration (F)"+id+" failed: "+ex.Message,LogLevel.Warn);}}
+   for(int i=0;i<Decorations.Length;i++){int x=7+(i%7)*10,y=28+(i/7)*9;string id="BentleyPlayz.StardewWinterWonders_"+Decorations[i];try{Furniture f=ItemRegistry.Create<Furniture>("(F)"+id);f.TileLocation=new Vector2(x,y);f.Location=loc;loc.furniture.Add(f);}catch(Exception ex){Monitor.Log("Decoration (F)"+id+" failed: "+ex.Message,LogLevel.Warn);}}
+  }
+
+  private void RestoreObjectLocations(GameLocation loc)
+  {
+   foreach(var pair in new List<KeyValuePair<Vector2,SObject>>(loc.objects.Pairs))
+   {
+    pair.Value.Location=loc;
+    pair.Value.TileLocation=pair.Key;
+   }
+   foreach(Furniture furniture in loc.furniture)
+    furniture.Location=loc;
+  }
+
+  private void EnsureShowcaseBuildings(GameLocation loc)
+  {
+   if(!Context.IsMainPlayer)return;
+   AddShowcaseBuilding(loc,"Silo",new Vector2(3,3));
+   AddShowcaseBuilding(loc,"Shipping Bin",new Vector2(11,3));
+  }
+
+  private void AddShowcaseBuilding(GameLocation loc,string buildingType,Vector2 tile)
+  {
+   foreach(Building existing in loc.buildings)
+    if(existing.modData.TryGetValue(ShowcaseBuildingKey,out string existingType)&&existingType==buildingType)return;
+   try
+   {
+    Building building=Building.CreateInstanceFromId(buildingType,tile);
+    building.parentLocationName.Value=loc.NameOrUniqueName;
+    building.daysOfConstructionLeft.Value=0;
+    building.modData[ShowcaseBuildingKey]=buildingType;
+    loc.buildings.Add(building);
+    building.load();
+    Monitor.Log("Added Showcase display building: "+buildingType+" at "+tile,LogLevel.Info);
+   }
+   catch(Exception ex){Monitor.Log("Couldn't add Showcase building '"+buildingType+"': "+ex,LogLevel.Error);}
+  }
+
+  private void EnsureReturnDoor(GameLocation loc)
+  {
+   if(!Context.IsMainPlayer)return;
+   Vector2 tile=new Vector2(76,3);
+   foreach(Furniture existing in loc.furniture)
+    if(existing.ItemId==ReturnDoorId&&existing.TileLocation==tile)
+    {existing.Location=loc;existing.modData[ShowcaseReturnDoorKey]="true";return;}
+   try
+   {
+    Furniture door=ItemRegistry.Create<Furniture>("(F)"+ReturnDoorId);
+    door.TileLocation=tile;
+    door.Location=loc;
+    door.modData[ShowcaseReturnDoorKey]="true";
+    loc.furniture.Add(door);
+    Monitor.Log("Placed the permanent Showcase return door at "+tile,LogLevel.Info);
+   }
+   catch(Exception ex){Monitor.Log("Couldn't place the permanent Showcase return door: "+ex,LogLevel.Error);}
   }
   // Add one vanilla Text Sign beside each displayed showcase item. Signs are placed only
   // after all display objects have spawned, so they cannot block another display item.
@@ -363,6 +425,9 @@ namespace StardewWinterWondersShowcase
    int[] fenceCenters={10,29,50,70};
    for(int i=0;i<fenceCenters.Length;i++)
     TryPlaceTextSign(loc,new Vector2(fenceCenters[i],14),fenceLabels[i]);
+
+   TryPlaceTextSign(loc,new Vector2(6,4),"Winter Wonders Silo");
+   TryPlaceTextSign(loc,new Vector2(13,4),"Winter Wonders Shipping Bin");
   }
 
   // Place a persistent vanilla Text Sign on the first available adjacent tile.
@@ -386,14 +451,15 @@ namespace StardewWinterWondersShowcase
      if(existingFurniture.TileLocation==tile){occupiedByFurniture=true;break;}
     }
     if(occupiedByFurniture)continue;
+    bool occupiedByBuilding=false;
+    foreach(Building building in location.buildings)
+    {
+     if(building.occupiesTile(tile)){occupiedByBuilding=true;break;}
+    }
+    if(occupiedByBuilding)continue;
     try
     {
-     SObject signItem=ItemRegistry.Create<SObject>("(BC)TextSign");
-     if(signItem is not Sign sign)
-     {
-      Monitor.Log("Text Sign item did not create a vanilla Sign object.",LogLevel.Warn);
-      return false;
-     }
+     Sign sign=new Sign(tile,"TextSign");
      sign.signText.Value=text;
      sign.TileLocation=tile;
      sign.Location=location;
@@ -413,7 +479,7 @@ namespace StardewWinterWondersShowcase
   private void AddCraftables(GameLocation loc)
   {
    string[] ids={"13","HeavyFurnace","163","130","232","256","BigChest","BigStoneChest","248"};
-   for(int i=0;i<ids.Length;i++){Vector2 tile=new Vector2(8+(i%5)*6,22+(i/5)*3);try{SObject item=ItemRegistry.Create<SObject>("(BC)"+ids[i]);item.TileLocation=tile;if(!loc.objects.ContainsKey(tile))loc.objects.Add(tile,item);}catch(Exception ex){Monitor.Log("Big craftable (BC)"+ids[i]+" failed: "+ex.Message,LogLevel.Warn);}}
+   for(int i=0;i<ids.Length;i++){Vector2 tile=new Vector2(8+(i%5)*6,22+(i/5)*3);try{SObject item=ItemRegistry.Create<SObject>("(BC)"+ids[i]);item.TileLocation=tile;item.Location=loc;if(!loc.objects.ContainsKey(tile))loc.objects.Add(tile,item);}catch(Exception ex){Monitor.Log("Big craftable (BC)"+ids[i]+" failed: "+ex.Message,LogLevel.Warn);}}
   }
  }
 }
