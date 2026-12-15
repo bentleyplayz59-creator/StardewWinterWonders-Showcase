@@ -397,7 +397,7 @@ namespace StardewWinterWondersShowcase
      }
     };
     if(!string.IsNullOrEmpty(label))
-     TryPlaceTextSign(loc,new Rectangle((int)pair.Key.X*64,(int)pair.Key.Y*64,64,64),label);
+     TryPlaceTextSign(loc,new Microsoft.Xna.Framework.Rectangle((int)pair.Key.X*64,(int)pair.Key.Y*64,64,64),label);
    }
    string[] fenceLabels={"Wood Fence Display","Stone Fence Display","Iron Fence Display","Hardwood Fence Display"};
    int[] fenceCenters={10,29,50,70};
@@ -418,11 +418,11 @@ namespace StardewWinterWondersShowcase
 
   private bool TryPlaceTextSign(GameLocation location,Vector2 itemTile,string text)
   {
-   return TryPlaceTextSign(location,new Rectangle((int)itemTile.X*64,(int)itemTile.Y*64,64,64),text);
+   return TryPlaceTextSign(location,new Microsoft.Xna.Framework.Rectangle((int)itemTile.X*64,(int)itemTile.Y*64,64,64),text);
   }
 
   // Search around the complete pixel footprint, not just the furniture origin tile.
-  private bool TryPlaceTextSign(GameLocation location,Rectangle itemBounds,string text)
+  private bool TryPlaceTextSign(GameLocation location,Microsoft.Xna.Framework.Rectangle itemBounds,string text)
   {
    if(!Context.IsMainPlayer||location==null||string.IsNullOrWhiteSpace(text))return false;
    if(text.Length>60)text=text.Substring(0,60);
@@ -440,7 +440,7 @@ namespace StardewWinterWondersShowcase
     {
      Vector2 tile=new Vector2(p.X,p.Y);
      if(p.X<0||p.Y<0||p.X>=mapWidth||p.Y>=mapHeight||location.objects.ContainsKey(tile))continue;
-     Rectangle tileBounds=new Rectangle(p.X*64,p.Y*64,64,64);
+     Microsoft.Xna.Framework.Rectangle tileBounds=new Microsoft.Xna.Framework.Rectangle(p.X*64,p.Y*64,64,64);
      bool occupied=false;
      foreach(Furniture furniture in location.furniture)
       if(furniture.getBoundingBox().Intersects(tileBounds)){occupied=true;break;}
