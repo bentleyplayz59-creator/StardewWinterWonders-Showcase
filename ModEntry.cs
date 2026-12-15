@@ -28,11 +28,11 @@ namespace StardewWinterWondersShowcase
    if(e.NameWithoutLocale.IsEquivalentTo(MapAssetName)){e.LoadFromModFile<Map>("assets/ShowcaseMap.tmx",AssetLoadPriority.Exclusive);return;}
    if(e.NameWithoutLocale.IsEquivalentTo("Data/LocationContexts")) e.Edit(asset=>{
     var contexts=asset.AsDictionary<string,LocationContextData>().Data;
-    contexts[LocationContextId]=new LocationContextData{SeasonOverride="spring"};
+    contexts[LocationContextId]=new LocationContextData{SeasonOverride=Season.Spring};
    });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Mannequins")) e.Edit(asset=>{
     var mannequins=asset.AsDictionary<string,MannequinData>().Data;
-    mannequins[MaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",SpriteIndex=0,FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=true};
+    mannequins[MaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=true};
     mannequins[FemaleMannequinId]=new MannequinData{DisplayName="Showcase Mannequin",Description="A mannequin for displaying the Winter Wonders outfit.",Texture="TileSheets/Mannequins",SpriteIndex=0,FarmerTexture="Characters/Farmer/farmer_base",DisplaysClothingAsMale=false};
    });
    if(e.NameWithoutLocale.IsEquivalentTo("Data/Locations")) e.Edit(asset=>{
