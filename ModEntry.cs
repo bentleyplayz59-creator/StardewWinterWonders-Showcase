@@ -378,7 +378,7 @@ namespace StardewWinterWondersShowcase
      "SnowySpringRider"=>"Placeable Snowy Spring Rider","SnowSandbox"=>"Placeable Snow Sandbox",
      _=>"Placeable Winter Wonders Decoration"
     };
-    TryPlaceTextSign(loc,furniture.getBoundingBox(),label);
+    TryPlaceTextSign(loc,furniture.GetBoundingBox(),label);
    }
    foreach(var pair in new List<KeyValuePair<Vector2,SObject>>(loc.objects.Pairs))
    {
@@ -443,7 +443,7 @@ namespace StardewWinterWondersShowcase
      Microsoft.Xna.Framework.Rectangle tileBounds=new Microsoft.Xna.Framework.Rectangle(p.X*64,p.Y*64,64,64);
      bool occupied=false;
      foreach(Furniture furniture in location.furniture)
-      if(furniture.getBoundingBox().Intersects(tileBounds)){occupied=true;break;}
+      if(furniture.GetBoundingBox().Intersects(tileBounds)){occupied=true;break;}
      if(occupied)continue;
      foreach(Building building in location.buildings)
       if(building.occupiesTile(tile)){occupied=true;break;}
